@@ -94,3 +94,12 @@ footer {
   color: var(--muted);
 }
 footer a { color: var(--muted); }
+
+/* Guides */
+.guide { color: var(--text); text-decoration: none; }
+.guide:hover { border-color: var(--primary); }
+.prose table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+.prose th, .prose td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; font-variant-numeric: tabular-nums; }
+.prose aside.card { margin-top: 32px; }
+.prose aside.card h2 { margin-top: 0; }
+article h3 { margin: 20px 0 4px; }
