@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How we built Expense Splitter: the decisions behind it · SSoft Apps</title>
+  <meta name="description" content="What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed." />
+  <link rel="canonical" href="https://ssoftapp.in/guides/how-we-built-expense-splitter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SSoft Apps" />
+  <meta property="og:title" content="How we built Expense Splitter: the decisions behind it" />
+  <meta property="og:description" content="What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed." />
+  <meta property="og:url" content="https://ssoftapp.in/guides/how-we-built-expense-splitter.html" />
+  <meta property="og:image" content="https://ssoftapp.in/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="google-adsense-account" content="ca-pub-1294432140413899">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1294432140413899"
+     crossorigin="anonymous"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> SSoft Apps</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+  <main class="prose">
+    <article>
+      <h1>How we built Expense Splitter: the decisions behind it</h1>
+      <p class="lead">What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed.</p>
+      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+<p>An expense splitter sounds like a weekend project: add numbers, divide, show the result. Most of the work turned out to be in places nobody sees. These are the decisions that shaped the app, including two we had to reverse.</p>
+<figure><img src="/guides/img/example-split.png" alt="Example in Expense Splitter: a ₹12,000 weekend shared by four people, settled in three payments" width="360" loading="lazy" /><figcaption>The example on our website. The app’s own code works out the payments shown.</figcaption></figure>
+<h2>Money is stored in paise, never in decimals</h2>
+<p>Computers can’t store most decimal fractions exactly. In many programming languages, 0.1 + 0.2 comes out as 0.30000000000000004. One such error is invisible, but hundreds of expenses later a balance is a few paise off and nobody can say why.</p>
+<p>So ₹250.50 is stored in the app as the whole number 25050. Every split, balance and payment is whole-number arithmetic. Rupees with a decimal point exist only on the screen.</p>
+<h2>The phone and the server do the same sum</h2>
+<p>When you type an expense, the app shows each person’s share straight away. The server then works it out again before saving, using the same code. If somebody sends altered numbers, the server’s own result is what counts.</p>
+<p>That raised a small problem. When a paisa is left over, both sides must give it to the same person. Sorting names alphabetically isn’t safe, because phones set to different languages can sort differently. We use a fixed order that doesn’t depend on language.</p>
+<h2>We built an offline mode, then removed it</h2>
+<p>The first version saved everything on the phone and synced later. It worked, but it was confusing. Two people could edit the same expense while offline, and then someone had to choose which version was right.</p>
+<p>Now a change is saved to the server directly. Without internet you can still look at groups you have already opened, but you can’t add anything. We gave up a feature and got a simpler promise: what you see is what everyone sees.</p>
+<h2>No sign-up to start</h2>
+<p>A sign-up form is where many people close an app, especially if a friend just asked them to join a trip group. The app creates a private account in the background, and you can add an expense within a minute.</p>
+<p>There is a cost. An account that was never saved is lost with the phone. So we ask you to save it with Google or email, and the website asks you to do that before you invite others.</p>
+<h2>Friends don’t need the app</h2>
+<p>You can add people by name and split with them right away. If they join later with an invite, they choose their name from the list and keep their earlier expenses. Without this, the first person in a group would have to wait for everyone else to install something.</p>
+<h2>Ads, and where we don’t put them</h2>
+<p>The app is free, so it shows ads. We first had one banner fixed to the bottom of the screen. Then we moved ads in between the content, away from the buttons. There are none on the screens for paying or settling, or on forms: a mistaken tap there is more than an annoyance.</p>
+<h2>How we check it</h2>
+<p>More than a thousand automatic tests run before each release. The most useful ones don’t check a fixed example. They create random amounts and random groups, then check rules that must always hold: shares add up to the bill, no share is more than a paisa from its exact value, and after the suggested payments everyone is at zero.</p>
+<h2>What we would tell someone building one</h2>
+<ul>
+<li>Decide how to round on the first day. Changing it later changes old balances.</li>
+<li>Write the rules once and use them everywhere, on the phone and on the server.</li>
+<li>If a feature needs a long explanation, look for a simpler one. Our offline mode did.</li>
+</ul>
+    </article>
+    <aside class="card">
+      <h2>Let the app do the sums</h2>
+      <p>Expense Splitter is our free app for groups: add who paid, and it works out who owes whom.</p>
+      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+    </aside>
+    <h2>Read next</h2>
+    <ul><li><a href="/guides/rounding-paise-when-splitting.html">Where does the extra paisa go? Rounding shared bills</a></li><li><a href="/guides/how-upi-payment-links-work.html">How UPI payment links work, and what an app can’t see</a></li><li><a href="/guides/split-expenses-abroad.html">Splitting expenses on a trip abroad</a></li></ul>
+  </main>
+  <footer>
+    <span>© 2026 SSoft Apps, India</span>
+    <a href="/guides/">Guides</a>
+    <a href="/about.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
+    <a href="mailto:support@ssoftapp.in">support@ssoftapp.in</a>
+  </footer>
+</body>
+</html>

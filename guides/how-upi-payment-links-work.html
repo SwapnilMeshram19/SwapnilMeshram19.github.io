@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How UPI payment links work, and what an app can’t see · SSoft Apps</title>
+  <meta name="description" content="What happens when you tap Pay in an app like ours, what is inside the link, and why you still have to confirm the payment." />
+  <link rel="canonical" href="https://ssoftapp.in/guides/how-upi-payment-links-work.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SSoft Apps" />
+  <meta property="og:title" content="How UPI payment links work, and what an app can’t see" />
+  <meta property="og:description" content="What happens when you tap Pay in an app like ours, what is inside the link, and why you still have to confirm the payment." />
+  <meta property="og:url" content="https://ssoftapp.in/guides/how-upi-payment-links-work.html" />
+  <meta property="og:image" content="https://ssoftapp.in/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="google-adsense-account" content="ca-pub-1294432140413899">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1294432140413899"
+     crossorigin="anonymous"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> SSoft Apps</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+  <main class="prose">
+    <article>
+      <h1>How UPI payment links work, and what an app can’t see</h1>
+      <p class="lead">What happens when you tap Pay in an app like ours, what is inside the link, and why you still have to confirm the payment.</p>
+      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+<p>Tap Pay in Expense Splitter and your own UPI app opens with the name and amount filled in. You enter your PIN and the money goes. Then our app asks whether you paid. People reasonably ask: shouldn’t it know? It doesn’t, and here is why.</p>
+<h2>What is inside the link</h2>
+<p>A UPI link is a short line of text that begins with <code>upi://pay</code>. For a payment between friends, ours contains only this:</p>
+<table><thead><tr><th>Part</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>pa</code></td><td>UPI ID of the receiver</td><td>name@bank</td></tr>
+<tr><td><code>pn</code></td><td>Name of the receiver</td><td>Asha</td></tr>
+<tr><td><code>am</code></td><td>Amount in rupees</td><td>450.00</td></tr>
+<tr><td><code>cu</code></td><td>Currency</td><td>INR</td></tr>
+<tr><td><code>tn</code></td><td>Note</td><td>Goa trip</td></tr></tbody></table>
+<p>A UPI QR code holds the same kind of text, drawn as a picture. That is why a computer can show a QR code and any UPI app on a phone can scan it.</p>
+<h2>What the link can’t do</h2>
+<p>It can’t move money. It only fills in a form in your UPI app. You still see the name and amount there, and nothing happens until you enter your PIN. Our app never sees your PIN, your bank or your balance.</p>
+<h2>Why the app doesn’t know if you paid</h2>
+<p>Once your UPI app is open, our app is out of the picture. When you come back, we can’t tell reliably whether you paid, cancelled or got an error. Shops get confirmation through merchant services, which are meant for businesses receiving money into their own accounts. We are not part of your payment: it goes straight from your account to your friend’s.</p>
+<p>We could have assumed that opening the UPI app means the payment was made. That would sometimes be wrong, and a debt that disappears without being paid is worse than one extra tap. So the app remembers that you started a payment and asks you when you return.</p>
+<h2>Two people record the same payment</h2>
+<p>This happens often: you record that you paid, and your friend records that they received it. Now the group shows the payment twice. When the same amount between the same two people was recorded within the last 48 hours, the Android app points it out before saving another.</p>
+<h2>If the link doesn’t work</h2>
+<ul>
+<li><strong>Nothing opens.</strong> There may be no UPI app on the phone. On a computer, scan the QR code with your phone instead.</li>
+<li><strong>The payment is declined.</strong> Banks and UPI apps have their own limits, and some treat payments that start from a link more strictly. Copy the UPI ID and pay from inside your UPI app.</li>
+<li><strong>The name looks different.</strong> Your UPI app shows the name registered with the bank. It may be a full name rather than the nickname in your group. If you don’t recognise it, ask before paying.</li>
+</ul>
+<h2>Is it safe to tap a UPI link?</h2>
+<p>Opening one is harmless, because it only fills in a form. The danger is in approving it without reading. Treat a link from a stranger like a bill from a stranger: check who gets the money and how much. And remember that you never need to enter your PIN to <em>receive</em> money. There is more on this in <a href="/guides/upi-settle-up-safely.html">settling up by UPI safely</a>.</p>
+    </article>
+    <aside class="card">
+      <h2>Let the app do the sums</h2>
+      <p>Expense Splitter is our free app for groups: add who paid, and it works out who owes whom.</p>
+      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+    </aside>
+    <h2>Read next</h2>
+    <ul><li><a href="/guides/split-expenses-abroad.html">Splitting expenses on a trip abroad</a></li><li><a href="/guides/split-trip-expenses.html">How to split trip expenses with friends</a></li><li><a href="/guides/split-rent-with-flatmates.html">How to split rent and bills with flatmates</a></li></ul>
+  </main>
+  <footer>
+    <span>© 2026 SSoft Apps, India</span>
+    <a href="/guides/">Guides</a>
+    <a href="/about.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
+    <a href="mailto:support@ssoftapp.in">support@ssoftapp.in</a>
+  </footer>
+</body>
+</html>
