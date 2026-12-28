@@ -1,0 +1,1607 @@
+From e730fb46da5591a1a590f94d7cf713489f661840 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 26 Dec 2026 12:54:47 +0530
+Subject: [PATCH] Four new guides, a fuller About page, guides grouped by topic
+
+---
+ about.html                                |  10 +++
+ guides/how-upi-payment-links-work.html    |  82 +++++++++++++++++++++
+ guides/how-we-built-expense-splitter.html |  83 +++++++++++++++++++++
+ guides/img/example-split.png              | Bin 0 -> 52429 bytes
+ guides/index.html                         |  21 +++++-
+ guides/rounding-paise-when-splitting.html |  84 ++++++++++++++++++++++
+ guides/simplify-debts.html                |   3 +-
+ guides/split-expenses-abroad.html         |  83 +++++++++++++++++++++
+ guides/split-rent-with-flatmates.html     |   3 +-
+ guides/split-trip-expenses.html           |   3 +-
+ guides/track-milk-maid-newspaper.html     |   3 +-
+ guides/upi-settle-up-safely.html          |   3 +-
+ guides/ways-to-split-a-bill.html          |   3 +-
+ index.html                                |   2 +-
+ sitemap.xml                               |   4 ++
+ style.css                                 |   5 ++
+ 16 files changed, 383 insertions(+), 9 deletions(-)
+ create mode 100644 guides/how-upi-payment-links-work.html
+ create mode 100644 guides/how-we-built-expense-splitter.html
+ create mode 100644 guides/img/example-split.png
+ create mode 100644 guides/rounding-paise-when-splitting.html
+ create mode 100644 guides/split-expenses-abroad.html
+
+diff --git a/about.html b/about.html
+index d132c31..332d6a6 100644
+--- a/about.html
++++ b/about.html
+@@ -39,10 +39,20 @@
+       <p>SSoft Apps started with a familiar problem: after every trip or month in a shared flat, someone had to sit with a notebook and work out who owes whom. Expense Splitter is our answer, built for the way people in India actually share costs: in rupees, with UPI, on phones of every price.</p>
+       <p>We keep our apps simple and fast. They work on low-end Android phones and slow networks, ask for no more permissions than they need, and are free to use.</p>
+     </section>
++    <section>
++      <h2>What we believe in</h2>
++      <ul>
++        <li><strong>The sums must be right.</strong> Amounts are kept in whole paise, and shares always add up to the bill. We explain how in <a href="/guides/rounding-paise-when-splitting.html">where the extra paisa goes</a>.</li>
++        <li><strong>Your money is yours.</strong> Payments go from your UPI app straight to your friend. We never hold money or see your PIN.</li>
++        <li><strong>Try it before signing up.</strong> You can start without giving us your name, number or email.</li>
++        <li><strong>Simple beats clever.</strong> When a feature confuses people, we change it or take it out. <a href="/guides/how-we-built-expense-splitter.html">How we built Expense Splitter</a> tells you which ones.</li>
++      </ul>
++    </section>
+     <section>
+       <h2>What we make</h2>
+       <ul>
+         <li><a href="https://expense-splitter.ssoftapp.in/">Expense Splitter</a>: split bills with friends, flatmates and family, see who owes whom, and settle up with UPI. Android app and website.</li>
++        <li><a href="/guides/">Guides</a> to sharing expenses fairly, written from what we learned while building it. If you find a mistake in one, write to us and we’ll correct it.</li>
+       </ul>
+     </section>
+     <section>
+diff --git a/guides/how-upi-payment-links-work.html b/guides/how-upi-payment-links-work.html
+new file mode 100644
+index 0000000..08c2e62
+--- /dev/null
++++ b/guides/how-upi-payment-links-work.html
+@@ -0,0 +1,82 @@
++<!doctype html>
++<html lang="en-IN">
++<head>
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1" />
++  <title>How UPI payment links work, and what an app can’t see · SSoft Apps</title>
++  <meta name="description" content="What happens when you tap Pay in an app like ours, what is inside the link, and why you still have to confirm the payment." />
++  <link rel="canonical" href="https://ssoftapp.in/guides/how-upi-payment-links-work.html" />
++  <meta property="og:type" content="website" />
++  <meta property="og:site_name" content="SSoft Apps" />
++  <meta property="og:title" content="How UPI payment links work, and what an app can’t see" />
++  <meta property="og:description" content="What happens when you tap Pay in an app like ours, what is inside the link, and why you still have to confirm the payment." />
++  <meta property="og:url" content="https://ssoftapp.in/guides/how-upi-payment-links-work.html" />
++  <meta property="og:image" content="https://ssoftapp.in/og-image.jpg" />
++  <meta property="og:image:width" content="1200" />
++  <meta property="og:image:height" content="630" />
++  <meta name="google-adsense-account" content="ca-pub-1294432140413899">
++  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1294432140413899"
++     crossorigin="anonymous"></script>
++  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
++  <link rel="stylesheet" href="/style.css" />
++</head>
++<body>
++  <header class="top">
++    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> SSoft Apps</a>
++    <nav aria-label="Main">
++      <a href="/">Home</a>
++      <a href="/guides/" aria-current="page">Guides</a>
++      <a href="/about.html">About</a>
++      <a href="/privacy.html">Privacy</a>
++      <a href="/contact.html">Contact</a>
++    </nav>
++  </header>
++  <main class="prose">
++    <article>
++      <h1>How UPI payment links work, and what an app can’t see</h1>
++      <p class="lead">What happens when you tap Pay in an app like ours, what is inside the link, and why you still have to confirm the payment.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
++<p>Tap Pay in Expense Splitter and your own UPI app opens with the name and amount filled in. You enter your PIN and the money goes. Then our app asks whether you paid. People reasonably ask: shouldn’t it know? It doesn’t, and here is why.</p>
++<h2>What is inside the link</h2>
++<p>A UPI link is a short line of text that begins with <code>upi://pay</code>. For a payment between friends, ours contains only this:</p>
++<table><thead><tr><th>Part</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
++<tr><td><code>pa</code></td><td>UPI ID of the receiver</td><td>name@bank</td></tr>
++<tr><td><code>pn</code></td><td>Name of the receiver</td><td>Asha</td></tr>
++<tr><td><code>am</code></td><td>Amount in rupees</td><td>450.00</td></tr>
++<tr><td><code>cu</code></td><td>Currency</td><td>INR</td></tr>
++<tr><td><code>tn</code></td><td>Note</td><td>Goa trip</td></tr></tbody></table>
++<p>A UPI QR code holds the same kind of text, drawn as a picture. That is why a computer can show a QR code and any UPI app on a phone can scan it.</p>
++<h2>What the link can’t do</h2>
++<p>It can’t move money. It only fills in a form in your UPI app. You still see the name and amount there, and nothing happens until you enter your PIN. Our app never sees your PIN, your bank or your balance.</p>
++<h2>Why the app doesn’t know if you paid</h2>
++<p>Once your UPI app is open, our app is out of the picture. When you come back, we can’t tell reliably whether you paid, cancelled or got an error. Shops get confirmation through merchant services, which are meant for businesses receiving money into their own accounts. We are not part of your payment: it goes straight from your account to your friend’s.</p>
++<p>We could have assumed that opening the UPI app means the payment was made. That would sometimes be wrong, and a debt that disappears without being paid is worse than one extra tap. So the app remembers that you started a payment and asks you when you return.</p>
++<h2>Two people record the same payment</h2>
++<p>This happens often: you record that you paid, and your friend records that they received it. Now the group shows the payment twice. When the same amount between the same two people was recorded within the last 48 hours, the Android app points it out before saving another.</p>
++<h2>If the link doesn’t work</h2>
++<ul>
++<li><strong>Nothing opens.</strong> There may be no UPI app on the phone. On a computer, scan the QR code with your phone instead.</li>
++<li><strong>The payment is declined.</strong> Banks and UPI apps have their own limits, and some treat payments that start from a link more strictly. Copy the UPI ID and pay from inside your UPI app.</li>
++<li><strong>The name looks different.</strong> Your UPI app shows the name registered with the bank. It may be a full name rather than the nickname in your group. If you don’t recognise it, ask before paying.</li>
++</ul>
++<h2>Is it safe to tap a UPI link?</h2>
++<p>Opening one is harmless, because it only fills in a form. The danger is in approving it without reading. Treat a link from a stranger like a bill from a stranger: check who gets the money and how much. And remember that you never need to enter your PIN to <em>receive</em> money. There is more on this in <a href="/guides/upi-settle-up-safely.html">settling up by UPI safely</a>.</p>
++    </article>
++    <aside class="card">
++      <h2>Let the app do the sums</h2>
++      <p>Expense Splitter is our free app for groups: add who paid, and it works out who owes whom.</p>
++      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
++    </aside>
++    <h2>Read next</h2>
++    <ul><li><a href="/guides/split-expenses-abroad.html">Splitting expenses on a trip abroad</a></li><li><a href="/guides/split-trip-expenses.html">How to split trip expenses with friends</a></li><li><a href="/guides/split-rent-with-flatmates.html">How to split rent and bills with flatmates</a></li></ul>
++  </main>
++  <footer>
++    <span>© 2026 SSoft Apps, India</span>
++    <a href="/guides/">Guides</a>
++    <a href="/about.html">About</a>
++    <a href="/privacy.html">Privacy</a>
++    <a href="/contact.html">Contact</a>
++    <a href="mailto:support@ssoftapp.in">support@ssoftapp.in</a>
++  </footer>
++</body>
++</html>
+diff --git a/guides/how-we-built-expense-splitter.html b/guides/how-we-built-expense-splitter.html
+new file mode 100644
+index 0000000..64a7bd6
+--- /dev/null
++++ b/guides/how-we-built-expense-splitter.html
+@@ -0,0 +1,83 @@
++<!doctype html>
++<html lang="en-IN">
++<head>
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1" />
++  <title>How we built Expense Splitter: the decisions behind it · SSoft Apps</title>
++  <meta name="description" content="What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed." />
++  <link rel="canonical" href="https://ssoftapp.in/guides/how-we-built-expense-splitter.html" />
++  <meta property="og:type" content="website" />
++  <meta property="og:site_name" content="SSoft Apps" />
++  <meta property="og:title" content="How we built Expense Splitter: the decisions behind it" />
++  <meta property="og:description" content="What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed." />
++  <meta property="og:url" content="https://ssoftapp.in/guides/how-we-built-expense-splitter.html" />
++  <meta property="og:image" content="https://ssoftapp.in/og-image.jpg" />
++  <meta property="og:image:width" content="1200" />
++  <meta property="og:image:height" content="630" />
++  <meta name="google-adsense-account" content="ca-pub-1294432140413899">
++  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1294432140413899"
++     crossorigin="anonymous"></script>
++  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
++  <link rel="stylesheet" href="/style.css" />
++</head>
++<body>
++  <header class="top">
++    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> SSoft Apps</a>
++    <nav aria-label="Main">
++      <a href="/">Home</a>
++      <a href="/guides/" aria-current="page">Guides</a>
++      <a href="/about.html">About</a>
++      <a href="/privacy.html">Privacy</a>
++      <a href="/contact.html">Contact</a>
++    </nav>
++  </header>
++  <main class="prose">
++    <article>
++      <h1>How we built Expense Splitter: the decisions behind it</h1>
++      <p class="lead">What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
++<p>An expense splitter sounds like a weekend project: add numbers, divide, show the result. Most of the work turned out to be in places nobody sees. These are the decisions that shaped the app, including two we had to reverse.</p>
++<figure><img src="/guides/img/example-split.png" alt="Example in Expense Splitter: a ₹12,000 weekend shared by four people, settled in three payments" width="360" loading="lazy" /><figcaption>The example on our website. The app’s own code works out the payments shown.</figcaption></figure>
++<h2>Money is stored in paise, never in decimals</h2>
++<p>Computers can’t store most decimal fractions exactly. In many programming languages, 0.1 + 0.2 comes out as 0.30000000000000004. One such error is invisible, but hundreds of expenses later a balance is a few paise off and nobody can say why.</p>
++<p>So ₹250.50 is stored in the app as the whole number 25050. Every split, balance and payment is whole-number arithmetic. Rupees with a decimal point exist only on the screen.</p>
++<h2>The phone and the server do the same sum</h2>
++<p>When you type an expense, the app shows each person’s share straight away. The server then works it out again before saving, using the same code. If somebody sends altered numbers, the server’s own result is what counts.</p>
++<p>That raised a small problem. When a paisa is left over, both sides must give it to the same person. Sorting names alphabetically isn’t safe, because phones set to different languages can sort differently. We use a fixed order that doesn’t depend on language.</p>
++<h2>We built an offline mode, then removed it</h2>
++<p>The first version saved everything on the phone and synced later. It worked, but it was confusing. Two people could edit the same expense while offline, and then someone had to choose which version was right.</p>
++<p>Now a change is saved to the server directly. Without internet you can still look at groups you have already opened, but you can’t add anything. We gave up a feature and got a simpler promise: what you see is what everyone sees.</p>
++<h2>No sign-up to start</h2>
++<p>A sign-up form is where many people close an app, especially if a friend just asked them to join a trip group. The app creates a private account in the background, and you can add an expense within a minute.</p>
++<p>There is a cost. An account that was never saved is lost with the phone. So we ask you to save it with Google or email, and the website asks you to do that before you invite others.</p>
++<h2>Friends don’t need the app</h2>
++<p>You can add people by name and split with them right away. If they join later with an invite, they choose their name from the list and keep their earlier expenses. Without this, the first person in a group would have to wait for everyone else to install something.</p>
++<h2>Ads, and where we don’t put them</h2>
++<p>The app is free, so it shows ads. We first had one banner fixed to the bottom of the screen. Then we moved ads in between the content, away from the buttons. There are none on the screens for paying or settling, or on forms: a mistaken tap there is more than an annoyance.</p>
++<h2>How we check it</h2>
++<p>More than a thousand automatic tests run before each release. The most useful ones don’t check a fixed example. They create random amounts and random groups, then check rules that must always hold: shares add up to the bill, no share is more than a paisa from its exact value, and after the suggested payments everyone is at zero.</p>
++<h2>What we would tell someone building one</h2>
++<ul>
++<li>Decide how to round on the first day. Changing it later changes old balances.</li>
++<li>Write the rules once and use them everywhere, on the phone and on the server.</li>
++<li>If a feature needs a long explanation, look for a simpler one. Our offline mode did.</li>
++</ul>
++    </article>
++    <aside class="card">
++      <h2>Let the app do the sums</h2>
++      <p>Expense Splitter is our free app for groups: add who paid, and it works out who owes whom.</p>
++      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
++    </aside>
++    <h2>Read next</h2>
++    <ul><li><a href="/guides/rounding-paise-when-splitting.html">Where does the extra paisa go? Rounding shared bills</a></li><li><a href="/guides/how-upi-payment-links-work.html">How UPI payment links work, and what an app can’t see</a></li><li><a href="/guides/split-expenses-abroad.html">Splitting expenses on a trip abroad</a></li></ul>
++  </main>
++  <footer>
++    <span>© 2026 SSoft Apps, India</span>
++    <a href="/guides/">Guides</a>
++    <a href="/about.html">About</a>
++    <a href="/privacy.html">Privacy</a>
++    <a href="/contact.html">Contact</a>
++    <a href="mailto:support@ssoftapp.in">support@ssoftapp.in</a>
++  </footer>
++</body>
++</html>
+diff --git a/guides/img/example-split.png b/guides/img/example-split.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab9644f9f653b43a8bf43d668c78e2b04569cb78
+GIT binary patch
+literal 52429
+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
+z=Obfh+cn@ddd6$DyVM<nQ<+htbkb0D%0D%-gHN6@Y1=lo2Q}4CPJ|9VrZJAEuh+=<
+z^>v%g@^f7OmszF_8wFqd3h<hjk;HwBVmw|dga&~XZH2h-z0;r*q^pvxa@E#t{zr4u
+z)ffjQ%au*(?rA@OJDM9zZNux=p5Tx`VZ@=2hXQ3v(?=(uYYw3YqE9&-RDSYrc>NjS
+zFDLf;eUI`_yhdzi>4x7|SIiQzq;EEKn#}X2;moc9Y?o)S)*x<?bglWljNMxrt=Rl~
+zC7+{$l-8qJ|G`=^Z1XcA#_$;s8xA_Wcypv1D2?rn8(dj%`K{-zmRx&#lMSo6>wX)S
+zUcY=u5!4Xg?JM}N<@&0}$_?uF?yEX?25V^N<?gl5{!c8+<cxZ%ZAtqc*n0LZli4up
+zspgoRP77L2zmaVD`*G*uvnc9(gzsO^hyB(+R(IOVw(VII`Y)b_3xM~3qSa=>U1(F8
+zX<z9IqW6M21|Ln)IUhA#f@kzVBO%`l-2S;B+@0!}%ls}}eggkQwsvkf=27ywJ+!&G
+zXr@+|y0hsjSf^-3^T?V6a0CxgR&RyBa&0x;N#k{iF&sIpHQn%`((S<ROkC>n1SL)+
+zz*1?t*LOSq(4q)}CaH87H+ibBAz>TN!3;M>rvth5as@?SJhuqew-aE`$gKkDAI)o5
+z{y9Dv>lwL0LtA2SBMFW;$|K!mk~BiNO=7|&yvlZLw1jTKcp7!{ALh3`n6F_ZHqYe;
+zUoj6lcs3^dz;=rkIExw;F*UGE@ZEBjN&8{u{+_uu;jJRLvOb~Ue!LJ;`n}@r3Pp~p
+zGG)i4II0MplTv2(Rs#x}Ys_Aq<QmrNRCCe?XzG(nv-<LC`7FmAz1|XY^HCAg%+*KF
+z@B$jR{)97bl`!_argY8l;=-~XwFb+|*kHqfh|Yx;j6DWtB&G#jeW4#VwAl7rB=c03
+zM2#yydnuWsRVkczt!$7N?hJFC7Qt77rw%8-ldG_%mrbm!J@`|&=0LF}U*kGKS-D{a
+z<49jk(kaR+<)CGWHu$(LduIw1l^$$r3mW{qDHg`fiTl$8P5Y~DB($J~%et3Noap0k
+z$M+9+hEoi(VXb4Q85f|qZBF`&m3fL=7XsM?pFQYs?EjJxCdVt14xuf_4xV}n(UsN4
+zYZX5YT00Xx-owkE<^4(0V1pJr=;@Pt^Rk|b$=emdceVxL@n;=w$wZ&R1Mcm4bg7zh
+zXd3)#%4+J++Qzf^!9G>+Urm&H_~;>NL%r(l!^WY$wQB2p<d)gzDN&4O>;KpmXfOUi
+zYA?Z^U2UM9keoUVR;sz`<ot^5Edn%078UwFpuYsJLB-AAC$~lawUFDOC|S2Kn|<o_
+zi0bxpP8LEX&-Ij<aPHQWH#0LcDqPLjmDBW)QSz^yPyPzxwl9h_t?pBj3nZjSo}i~g
+z>-@*b=7D3UYVK4(>{G_bO<Y{inVHuh#j3u?$dc<nu&l>T6SdQ+tD}5454@RH+<K-Q
+zdFKP0UhL$Nevs~7c33b)Tf$%Y6aZPgB#T#Tdi<NbeEg1OxAuLp5<=XBf+rtt!MnbO
+zVY378h?+#QBOT}BV*GE3x&#Vi7~fwX!D82g?|-I-uH4;C&6dWE4$i023mxvSfJms>
+zFr1z^EdDV~?gSV;Fh&g5y3>6xAxT>7>u^pYL9n>hJ!-fU^{5Kpvd9@Y7j<H$2|n2k
+z5I-l83lLl?p#Sv5HACcP9FN3fmJ;Pjt)SB68TSNmOib=x6c@~=TD7?e<6Bn=C)<v!
+ziXI_1;8#q=Cjqgj%V-yGl;y3U|90p|Ox6^+1;%(A=#iP0Qcivw_&@-4RUtWPXstb}
+zYE#lJO&lfFd7g3b@kU6iE<T^Jii_QI4jH-$=e&w~=5ySEm`}m%*(_MYf}T*4;tCUj
+zU$DX3h+Up5cYS~Z;<2LJ5dRm(_+*q7Sd?vW>4Y&po3~t<ngqLxJwbn%c2h4DNh%Uu
+z=XCRqeUU9dmow0l<Iocd*$}mQ4`vY@-ZKE#4m8thZ<$*zV*86zg`^jNDRHS%&O6ov
+z>%#feiZq~bZ{Y$G(ZnO!bFjl<9>nC0Vlsa)Kv|s!iN%DVD{EgRK)@*MY&7r#i3sPD
+zj!LZ?(3=wz_!buQ4mzdgnFI{D_^eJaMwL$2iU}_%*iOJv0NpKzzZT=CJQ0ss(6=5T
+zvY^t&g-?!LGZv&0D5#A@EGEEN7*oktD}Za8fOMnfZ8Dnm+4rFcJ$@Ye5s@E$5SIod
+zQ9|UY=BU|(7)+r!A;ne~c_}sfKY5~wh;)cN($f!X3AIcY&x}I>3T|w>JS5^CoIXXH
+z9?#dRU15Ip8fsQA#<J-}^H4=PkVL6f_Vh#p4@K${WN>T%a^5I>_#yz4b139bNQ60$
+z#Dym5T5K>s&}6Ha_R4JI1m14}@=5%>7Y+20;~+33hHF~^#vF_ZLUVdZTh-4}(P6eE
+z)#PP&mo}QHWV2>gCQ@NRjf))34seg9Up})jBI!^M^;|pJ(d_l)8^CZzI`)1Zn#X0f
+zfX+78t~*Q|Ko8i0wRp4z9)p~9>WYvn0m4|PWPnhM4nKv7y)JuHIaV@SCzxVsGGg}{
+z9ZrR%;q)kSFv2+@qqQs*f>{a9@H|?~=e$rh-z9{e1C83u>g#1gly`Q;pi?E~&;$n0
+z?ItInoi(I6&=-$dWo(mAg(D73pq*lpA>nHP1I;W&kN)y_9!ns}ME7{4TYEA+(elIS
+z0fA?y1jc+q2F|&?rs&Iqjw!F1gBUxu7f-DCzyp0Qx>!X-e`$h-CuG<w&?Fe56IsF|
+zIY-CHj_qeF=H5m~W@vl~+EZ*h>kvlpSvJ~6u-XjNsEKJ`w7UV?JXBGJTy<XhK5Ni{
+z?*H@2sPPK#LLtjf_3|LEuUV3`e4+?RFP;ArD$86RJbTF<XbwnWbAD{O?o)UHUpy<p
+z75RETZMap5D`keH0$L9ad$2h(1Z4KyU9usnAT*a(Ha~?Bd8Ep_f3kYPfL0JPst9<&
+zCM)ttT)k3|^7q~X)8rN&t<tZ35(1B(`3*2mA$H0XWsSP^voKco?QS9Tq3L&WG2oU3
+zTvqcTqGtEmUPs5Fg2ebet&tPZd9(AlxLiv<)!1-t=yils0BgbI${2<nQoMOsC??!m
+ziW2^w0GE0<wbaYBP>fw9F~jm>)Hrrc4rqPWZfk9f^&eU#hP#O~kiQv7Yg%<7ZRvm*
+z9oug^dE7&jI0Z6(IPH!)@7g*Pd_O2dt3PN}?E#vsEln0d?FEnUUArgAtZA?kyG&TZ
+zXQpUBjS0V|Rnn9C>DHdB&8{rSZ!AKg?X~;my$^ng6&YXY%VghKF)Lq89Y{yV{s{f8
+ztFL(e^U(YK*dw@BcK}<Vz5CT@jgaN*jc{U69STC%>{v=Z=U?B8x;esAZH<TJ=>32E
+zppw(87d~uS+{ZkEVmoA+_r)ytN8YMg96y=()qJY&o53B_c-slIAv8)F9?);MO3I`^
+z-jXF>lN)K`y~VQxQY#clT}wtpbF!P9VFEZP9mmwl;4XuMBBs-K@aJol3ZygQ<AUj6
+zyH(-)sabX@K1SH}s+ZbqG|7;y2=Y;_WH4lnB^jY}d<Hj;ojcx3E!_g-vk4#31Fqa~
+zG_!|4@OIbo4oT{iKD@Z;cgCwo0o>V{X?vsJx#HamyS8Frs)xGs!D9|9CAkAFX5p>-
+z)$TPJTK7wEH(D?%lBf1yrjW(qFeH3?UFqo4+iWa6-~kNBbO0wRV~?Q-GxkEv8<_ln
+zN3!QS<ti%=zXVdFWZL=N9FoC!8e6a0o#xFt>+;3y<lrQ@`b(+K!wMi>43>I;F7s8f
+zU$(rIc}{Jpd-+VQlm}J31c1*lnLG_9V)N&jw{>=*{LDu09B9%}xqX*BqXTbzz65r#
+zcLH2H@#n=p*W`6@Qu6p!Ki4}sLIdd?-OJCm(SQi997*k8P!uTJx<-5CB3)Qp9loW*
+zGlfdOzJ^EoE6T4^BxRsqKeAfa9Y!-Xo){^wLDEeZGle%>cJ8c1YA1Skj!5b~MhkEH
+zbI-|Mh7CtkQYf5$fDnvurs0+P_C8^<w)b%D1-cfWV^gr0obvhb^^XXgebUoIK3Bqt
+z-0_nhO|g@aJwlj(_ifi%Q2OBdmNg&aV%@>&&bwk4kP{mNk&WP9sYn-*=#Ry!b<7So
+zK6s|`rGuFpA)<(<bUyC;pRk%E#Gsmw(W4Ssr}j9+1Xt_SnV=<Cj(@FJDq4HqYVQPH
+z_(xTfHSD<d+rHO)Q-i!L^d0A;0on@)O^|cTh*8Zozc;!@HOFaB4`_d@zw!ch&YjmH
+z>!D48mBbexolCr69WU@@4n}tqFKJrH0xza}0y=#4hO$c52q}dc>GBDwo6hy+yH3F;
+zP1N5)-`tZGp7`clt*_l*cSfGs`ZigazxtaP)D(yBDaKQ8p173k_zK|r?{5uO4M(1=
+zcbD-bmF$eFWw+)pu$viukGKEw|A7y0S808{`BRwAF1TLM0@xyE9YW~E=*kzdST;8C
+ztl?#?o~=)6#I#*u7nMREHktIn(#}u2+^<Ou`n%V;7K0&81#Hf*^u5xvGnwYaYSmG)
+zEpG#h3c-rhj@1SWw>Nf{+;f$F5<QP<s_p}7d{Nmg9%)N-{>R!IGI3fv=&Y6GtbSBN
+zsyLxk4j&eDVqQ=ik^n7vuLJ|tb_*B!Pk=MnUq<-x*7;MJFDs%jozgAAC4}`^5@e|}
+zsyXkV3!g7L?}(WF)7|c={Na~IiC2J^5O8SFl__AQ72HA1Lg;MV;dN-enwZAJaL9+y
+z-D(s^{jkf3M;Y>@`_KK`S$8>kTR$k9?JyQzDHj^-&vi5uwPbQQMFVmQJtVz!bYNlI
+z{W|1p>+QU0!afTx^TzN4v+}%0j$HG$m2N_76bL+bJ`evNtW_UYi6RAGf%FF3SvqDM
+zBxD-jeopSD@$`arDNDt!CdvZNg-<7y8#b??wr$90;=D`<PJ?MB#pPcat-avK&`YmL
+zf{2LpT`>>x8m0>>2jVrygN4)1J~tfQfni6A=DT!bWPqeLBa0q`ShJhkTjx{dj3m4-
+z_e&Sd5uRafd7;$}IHv^d89r&buI>=p!}dCQyIb)(VzF&ef6v}3OYWc~b@z{pYqT#s
+z+U5Mn|Ki4pr&o(YSZGyi)?YYwK^5g_<}Q5QTkEdc<$12m3Ezk9KB9Pj!-%Y2%E?Uy
+zF2^mePhDaW`(8~GI%x%X@l9x&aOTlX#|Z8MQk!3BUZt#4oV24w-<XPig(asifFL>?
+zKJ_tDX4}^E_4oI`gV2I%lQ9}EBj4+e?Y$<9E8M59a_#DRcB@_DzHaJ4-R?|S8r7<#
+zMEyJ4CBjFMCYBJWDkA-zpLE5+{f@c~p`cc>YKr!CdNR16H-l^%79_iqbj)WCj=ey)
+z?S;GpZuL@WkG8%!?d=*v#9cFM4S9KQKvAco8>sNNV(C@5qq7sxKAA!gZlH(-F+uMx
+zow}{fv>vy4f6X;-mw~sY9Ls|y@O$=#O)cIzS~Vi&6a$l^yi{z^RHDo7GMQ!R*fhv^
+zNfRn}s(44-&X&8-0mRg&F1XL)<Gv4=9{h-Cu?c-f6;vU{-ZJmMLi{pV3rmBqJd|*5
+z$__kffUj8n53AlyddHltwi9C?kJzl^Jt7IQJHpsP13Ubr{y01L(9s~)G#D7TTCaLs
+z>PS)0NSDj`KzSv@FzoM+9QB;PZNMmELFdfAYgZRS)NBgl7NUxzYt+@F!+$<yj6L9g
+z*rx68@Gsae@xwidVZ&OMB!v{f|KR8ab97sXs#s{?CKoch#s9LT9k|R3q^@Y1`JiF?
+z4NmU{(y7Ib9xb39J_?80^~b+zoPNt^ZQt}Y;Ms}_^{Cq5kuRIN#Vz>GOq|GM*c{a+
+zz4y%;F&1>`K3I95fqzLwi45S)|Baf~hRDsbsvQQxed!Cm5$i&Ni~qpjlNdua&x|Ph
+zUO*K1F*T(WY#ejxrld<q?4V!l-V(!n#?zs)+Dq52x{niz6>}w|^!5w~6{-*(uqIrW
+zkvkSM^E<&BMcu4Xg`Q@GWPl~ma<rJE4|L$Koiffl4`h{X*2p+6bUyR4)T6fPd_tku
+z8|nK*H-GzJV(o3KVye$HI4hkpR5u^xQ|)8E@RA5N+Q#X?k9G@VEipC^E2mMnF?C3y
+z?hC`mLiC=gy_ljU#cIi#oR@=Sqrn95io=!A(UL%q;p~mO1NPNes&zJTxEarK@9mvE
+zP`Fj4#GE4d{%U_x40|3o(|znYfR%947~meuXsd}yK7c8Fp~1AbfyowhViC}?rF`84
+z=H=@_N3jwex%n;|Iw!RgLT4&UO;*w>sLvE>)@S6Dg9=NPM-BQp_Z_(Lzo|2pGVBEO
+zN%F2yOmpU1aclYybgkTZL;G~Jlgn1uDRN4TYbV;Fzg%A+egBqOGoSi``J<vyV9KGp
+z8UI}i11T{B^QrCgj7b>7PX&@F=++H&|NRX>NW1@NHymPq6N4c-rc|o2SR{ff-0!l=
+zPawtg{Wd}HF3wboe)SEe+>4jEmH2Zn(R=;jIm{#hBz*?3b<T7F{q-=h(f<<dEd+TU
+zz%1&=Dx<18yQpt|OGr8&b5EgB>fv{6GzJr({)rmv`WV)#Ac>WlMiT?4>}d{k-(mol
+zra=}4eV@E`L*251lz1VO>K5>Ysa61EKRa+GuvGeWA^E`04G8Wucc4bd(%-K<g-vYu
+zx=t{mUZ<=a^rq$h7Z}qMn-oL%3UF*?v{uk9+>r<zZWNPk<rz~VT27^2bV0%Ov^VEi
+zPzL1bm_@Y@+~>bw!lxRykRxaJK2_rD3?4lkHJMI3<n4{9FI?Zjz%RBD>cXEjZ62LY
+zRrf-lGXO`d<kwcfguR5E`?l=22|_rR%2MX)Z%GWqFlO-0n8Y9iNl)F|l!9n|#)bF6
+zm^p3yvo{CLdX=_MVg)njE1v9mWaQ<`<5Q~-jqH?(%-exW`m3B}7qNVfm3--UFeJ%h
+zUvq3LOk{LTtgqXRPOM0Idra2Q@%T~=st{*5hi_<om0@v~e&_av>L5>zbS*riwfvDX
+zrL+>wijk0B0AMPc{!WtAIR+)aKC-8p4T7=-9<9^#+>Oww=LKkIH}#_fH-iE(FaLeJ
+z1y#NHC4hy0Ei}+{@Se#z^ru0`?CFk!y7TKy%Ww;afAU?Y#02DG)|C@T1jr|i(raDO
+zVm|3B^cqvKULH*>ZcpxTl^^XY;FHXd@{10OleSL4UtaB5@HHu`f3;(<5h@b;_ofY=
+zkY$fdpc7`sN#XXvp2FEqG;s7q>S`lBCv#K;Pe5az(>3Y>WNpbQ_nJ+S5_hzGFqS2d
+zs))>mh*s0)ft6!d4bgaa%^wT@UXsx=b(i}rE@LicHlG!5JLg(fUNi_}X0E?_hYmNx
+z0|~b#gOFmb$VT3vmn7$}d|;=Mn3jcp-5z#I7T?C1h6fVBkLtccA&hzV_eCPpx}@yC
+z7xBfG(cR>khgtG@CE-_e7j1$N_4l(T@+1yO<-wR5xONaAzgc1rI+Q&H(3bXny4lNv
+za}gYfM5e{Cra=ZbSV36(4mr8POj#@b{RG}YzxMFazl*jm?j^q4B3DW}R?RxeXvIHg
+zYxz{}+N&^M%{&p-ia3bB@35vusAV1(`o2V#)gmFqf=>DsC+LMjtqa(<qxwdg)dgFx
+ztYp-XoX`&6m-~N`v~wm(z(%WXLo{kuQu(&&&AYt5xx8?}NOkxYExNjs46EhLX$LNy
+z?l#D}p;4EDzJLchj~loAZvyND2lT?mC46?kP+az5R6(x!v2qq43eYj?2J)>gy896G
+zgyeu@<v)5=6hExnT!0Lm#b?<gi4xgE#^V!0sOKJdlgdClN_O=SNF$v(kFz(}P~tlN
+z!2<i_eoI00=Ah_l(km2~3dB+vJV~lpOvn(N^wqnn?CFXI_CPI*V=24LUIrkX%sNHv
+z-V!$GbkuI<L?AjIcog~di1Pig#?f`Jb?BEHpSu=O@Rwe<JTK50GbEM?yCk7Kf9~Zn
+zXJxc8NZlQH@c+7vM=7%#A$Fjd<?;8`Ur@(n*mEx98%%SdDNca1ZJ^A$8^(A(LbS|`
+z3%hNU`P8sO6Oi%jMW2f7e|rJqQ{JE^4y6U&*tg&tjF57dbi}KYVwfgmvKXU_ZBK8G
+z8h|mk-`^ZH@SiAsGoM=Bod}wG9!7YHSWjRmv++^S(y*5%f-oqBH@jZVlLL0E+}mg4
+zcEm9I;C|oB28E`^(X8pmm69b(g<t`2O34nU7^Jn|6YnWF9ldck5i75)Tmm-cuAgPk
+z^Jik?Dk_kiG00A*?iauo8n}UyU)kZZwoF{jldL)lzu@bS_7z|41<(=X*HqtwWrE&8
+zF}-8e8P8~~ciSM@OQFmCP+6PnY`TdyHTo0%UNbH&RBu!W5q6+KT*ya(+d7~6Zp5ed
+zvriSxSdmDSxm5gV+#LRyy^F6_;Ov=VSeD0wFwg-9?oo*<U(NHcp;eLLY!f`-7Wi5v
+z${j8D%i6%;pQBvbQ`+Qpm^5?e!<QBQo5HdflKq*>%T}C@^7VUo%1FH$*Qj=}h5Q)W
+z(Lk9G=mA(f(o5+(eLi)JPjckaY(GtF$!G=m5eJ)pL$13YQO{7ZnN>D>DF08jo!to!
+z)PsCu-*KxvHkbw-_-BIc<+9KA;rY0P-~=|uv;&qVMN)p%!&-f^PzU<JB&`JBa-O}G
+zW!*E7c~tqV|B9-ei$~KBm>gnzxs?1fd8e!*=0-=(TDYm1lTo%+dS~DJrf6HFV<_Gu
+z`gAE+QOXBg$DwYWj1W`B3dA(})Sk!rwa9qihQZ)l^9lKAs06?DUL=y#{M60Ed5w7w
+zWkA9yx@l2$az3ICi9p#PYZt13svg{9QwVGMD+bE8IW=uM?1T<=#&${g#Twc?lDbdc
+zw8aIWIsc+}uuy9->{}6InagXg@Ue7!%iJWHh?;eaMHo($@{l025bbGIRY9dKG(znm
+zZz5XECTzw>u-zNI5&8}N>S8nNFd0^B@nYF3XXgOev<IkY(cAati-fPHBWO!t99~R1
+zB;n+`pl0}`Hg%dlROT0|P&g<_t&xzL6lN-V#pKm7qkr!1*T~?JlJ0$0E-gX^;uQ{^
+zjc+gTd!oiUEf#4Mn5^QDk~4BvEGykvrI3??HkpST%{ij9jz!zaoLsm6_ycZz!`;Lo
+z$+t*Z+aEEQMq&Jwr2dIuiwQ+H+2C;8{#@o&Av7mRtq~J?+*YRQDLpXH+PJb=Xh2+>
+zF@g3Fs%_vnVb?hs8Shi_<$>E=zskKjM5>}z=@l>ilioLv3!m#t@KSjl=<%c%utlP@
+zB?g#eAc=z08C;k>H-!~J_mwq#WwsZ*3xeSB!~&tg?fWSuy6+_FT_jC?*@O_&d(rvN
+zwugUr#vU@=rPZT$LNRLnX^XW@@l*BtCb4DkcJr&7o2Sx#P7~gLLbPPGEz$iSku`!g
+zue$@T!G;5yYJ^=2WZBl2JJQB62hsT2|4@oFu!PwtA$<$RqCqAo_UgTllr7y9>~A1_
+z4dWb}R)SW2XP|*D*}X!H3TSaG&*#I<CeE!ZvbMn`<}%_5kEGiDU3)iL@(SGvB4;~b
+z%=cNI&_D>61<7cg{#hZ-UVBrQ>nA1e#g?K+^;b;zprOrPp*IlD;55!B*|JOGXLtxD
+zHz4UI+^!G(8aYu&M-zuTZ0mt0&VBU&w_{Q3aS7k&ie&>rY>s>_gs!hta}6f{kNYgp
+z9g_r>Tg-xYWVEK8&0aQ0ly+4H+N7MUUC;v-72-#@RxO~d40|WouraCw#;76#PoOd(
+zbgbC=w}c;=U`d(Hgkj7Ws9Ts)Q$xADd@f<w0*wNm^3~1)NFt&&NbZ20y#TXrwwFsc
+zz=pM8nlpD^%-P5X)Y#zbg_HM<9{XOC-El&TM<gViqW3UR*iBAG6-26AN?7<2|2(@Z
+z2tB_Q?3Va#Ekt|7*pVY)TqQB7vb?Ys$q6E^83kX5+vnV?nNMAHLGwdXv=ilxi^7=x
+z#R)zsY5fyZl-WK8y;n@y#r!y3H+=1Oe(A-Ky#%ILm1JzS%dWO2&o6rI@lU|70vtZH
+zxdXHYixo*lsLw%h{NqqIM}-5@Xm&Q6E8u};Ug&edKqv4wMoO|L-GZKkcEM%f*#J0a
+z43ho_BvGgeYUUkcnmceh_g-2$5KHNj@Kwd+8nl5*W?tq(hR*>fNr!frC+KUARw<jC
+zqaH7)%<q>rHI6|80|N(9nvIfcCEA%!a|4Fc&{}iUXNtBJ@arK>_Q9C@@IY8{ng?1Q
+z0AC#js1&Kd&oQ`%tOWG-QZ)`I4@&r>?O?YAw|7^<jLN+xfU_O#+@*K-Y%$=L1mLDx
+znoVSLCy|Z~b;T$}Sxnmk<Xipu+*&fa<W6SXKvbucx;RgL17x-eX2&{O!2d>at?B;4
+z+A`$Io293%_l$)2Hl+fDF95?H@!)`r|4sY=n~+EOa2qMsoQtLu3dt7{Qk?BUMVrTB
+zunf6!LQD>lWgeP<nqnd7fh1|F4csGhVKd0yNYY`{PT4#NHS1ZzURUM@mYm8DUZVG&
+zaq8QpoX#=mi6U*k?c>44w&y~F*;QG;;42IvrbcLBJGdmF<e@>WplARfI3RY&K#{rE
+zDCp~hsLy?_L=QLwWAT0hh}`51yjh~40amX;=rp(sMb^?<g$8^+^`(R(ZUJB4SHhB1
+zkcgXNGUb2UEKm&L2{BGaXgp8vZ1{4%8YMFwSSy_h;j2*`%zzCY_=h3qyF2iUZY^-^
+zdHm$>wQKO`#T4{_-s10ZNGv2bIidT-v=WOOQUhEHaM>zMQrzXa8kGrnBy;5E86mU}
+z?R3sQQ;uADGz|_&Np}lAezL~`0Rv)1Q4W$W<z&RDO@X2v==*ux2Bh|lT1CT>B6yiI
+zuH6k(z|yxDVt)N6A$0`Xb7`MrFE1>4KP*6uJ#e^KOq*v`;8AiW8mbY=Kq7YYNms;?
+zJwUBe7;8!M?5m3tE7raOIB(IcVOSceIDwY5f=1^E6VH&^9b$4Kg_a2fA7z8Ku&9Uu
+zyoorlM75-AMBYNp+QhWj_yjOx0@jiqe7!uUR!p-|vZjk>K>Z$2n}Vo2qxA-2?2~NW
+zet_{+lIkqPT-~5IK58Id)t;Y$YE9_g!nT68W??1BNgl`4=Z>uH0+J|EC9XLi^(z`C
+zj_fxmg%X9Btu3JL@o>i%*-Q1YRgz@V0`9TA;h1cakG@!Pre{zXJ(5&AF)ehDhWd23
+zL5Boq*^W1^5Q`cQD-IWn!M16TwR0&P8NY$lj=PuKUu9;ZwS&N>yR+?@ZfN-)^u5aj
+zF^_2lYRSlC9;aTyIWPtt=XOp&Ci1$i0C_jsbabM+mr6~9YoBG^%0bd|?~&?nOZJlp
+zOFGSk*xU{Y4%KOv-~!}zs*tl%F=0Y)>5rT9Ng2_>Cy<D6Ht39aOn|tQrE3bC<w*kQ
+zIe-cb1zw1+6$^iZ&nXoyW=;snK9>=7541QXeb1sj5)sP6x3Dm3l@#)AS=->EEfILm
+zhlbigI)GCS>NPmf@%b@d%?26z18}60)DAIuXt6Er6-w-VJ^3doCdL*~_22A27*Q>f
+zB>9z~O_HRV@1W6-SnSfVszm3k5Iad?h-LfqQgEO%^psP6c=Tc_kA%T5Qw0@i5hXF`
+zEzYn3ekk_EI0MhtlB<vZ2B3T@dR!v&`Z2dfhKSVgc}AZYSu&BD@BU%4h=rM2PQz-N
+zns7E#4U%y))yx;UE8;}NQlP&FAp0Uok;tsx;tzz#<MbdA*ZHIi(YYUx&h}mar=xx8
+zi)}XZ-v8p7{?=az9Yc>Q4^M)-(78)U@gR9f!mr2#v|_a6eI*{{NMtXM<P?2)BWfn(
+zQ<Ftr1%E8e6uo7z^AU7g&~3h&jzJp0O;lpw&yR!7Ydqbgsu4TU_dinugmDW?ujcSJ
+z9K@vnM0r{tDm0+^-I_mI;&mY-Dp-XN^!5M)D<gIIq#|VQf{d)=nL|ku>2yi>1Tw;D
+zolmv*|JKAEtQED@N8n{|nl`f6HJt~36~j0x#WM8o1V&nmbmqenTzL1T+VFYETTtf?
+znB&olC8A%^sSJV*Ovdm@9?^$O#k5zuV#J*O479crc&k`?gPG)o@}@e0zj;^z4_=<`
+z7$k*$!n84n^m*afus}tGxz@O$YcR2x`ofh|VRLbI$xDzP!L4Zro7tdmF+!~2tmy!r
+zGeEaBo^M9RoRksV)w>%$aUxNfYPJ4bVyH+VfY$k;v7CtYu8kMvk4mm11(X-Bic8(o
+z;0D9%3S7#Iw9(EyF*s}H7dr8i^ug@kdE-AJ=&~T+!x3Iyi9yDfy^PrUicgyJPm5B*
+z8{4i6oI}5GaIy7#RF)b7so{~;<w+Dg+c)Y9cn+<TVE)e3R@XOj-rgpgn>KP{8^i<%
+zy$f}tf++3A(Lu#1J`0b0tsx{rBce<PF&5<P7zf2sUX(j?x=YJy3bl1rrqo<IQvpyG
+z`fsqVTGtFoJx^y$mbwX2Vk&BT&Sse2;r(t&!VF1=t<Vlm8v}nnXZUxL$w{O`sicQ`
+zI!6BrHfX5&#%Pb~SuSE16GC;5$W=SjRph9tJgDfpd=QwJ9xZe&HE$@`d{Sf<V>GF2
+zwtQpyC?!HLKmyGc6W1MH5ek8Xm9CS8>s|)ynr_N2ohD?Ao|DB}20H_PpNYX_04G{j
+z3&8a4d=N=g!L!$9OcS(YK<Nlhm$Ep5Gl{t@i*MYvxp-kJmou)kMw>k6#HWrat<h$Q
+zqF(bzsmxUm+V`TJ>e|e@8Leh0Y&3C{WGq@o_u`0pC9lS0PM8mYX&B?rHH1VeOO%#>
+zxqn~aC!{v;k>e|XwE>REVSfL3#8Mt~e#3mh4Ab7bD4cy0<5lbOn&}c^(fuD2HqT+c
+zqkr5Z@A|G;YNKJgU(Z+@`zc1m*alkDjS4ovjXv^#?orp`?#*XXnIDmyLgvTiPi=#*
+z6DKxkujiW58M3#TF}kQPP9Fc$irzwEZP1?3y|tuLBnO!sfAs4Z8gwrB2j{5rS+PiS
+z7W3=KY@z&biR8L<#f-`{)`_d3k&zvi;I1;QnqJ6URoL#=<2q`<*er8Vrf@tx>1Cwc
+zY$hruc+yd6sjjUC{9wI2KBC7V_@>?|d4ScZ#@i^rd2Ucq85zzk+3Mh5H=&^|HCU~T
+zI9t#y8o_{b!P8)XOYn*NF<Jt`x>p-A?DLt|k)*vEPRZi$V5Vl#PSmCTrB^5hRe)!U
+z!Pkn-fx|pfo?LUHx6U+Z$H}p=KXB^^>Y`%MLEnX1Z8{(p;eWrsUL*kUv8r-NIw_fY
+z<}~8*hN=B%)a1++nK-@_nCb!8Fs^j?;amsmks+(S{J#lN83-{8JB7?X$<Bqf)+g6u
+z1$N_@A5C@f*vjoyBoaHlm9XF~YkMV0szTD8*Z$2rQs=M`h}C|p(2t#fDrKq9R10Ps
+z$&3c+_Q2~ycVu3bi0L>q9anL_(gSFSM3Vka+HUE%tiKB9hz7n)TmzFxZxpGy64D6=
+z@Bt61Afkb;+0E0WcEZKB5$$*P4BgOKCh3&guu#IeAZuy-B~i~ud*-CNNkRzYhjViW
+zc%dy4+$^8;i*$}_y6_X&6ujZ+-RT@f(>MDSr!#xCmPL?nGDlfU6($f#ij*nkk#i_C
+z4*;Q7d02l)an`PDYF%D4`{kTVWhPpy@cjmx&N_%9@>^c;-O!F9(I$^}&>BP+-eYsc
+zwAk0MD4`ShI{`7l?aNAq&?KGR<VA5gjI7tcJmM3)e7flD@sxePvwqC(9Ly`X8RazP
+zfAj=$3y_s{*rDNDj>#r%ptJm9WDk&<2!4IB3-U2Rcgw7n3?c}Rl$4b`jtP{BeD9!%
+zYfKf5nk*7;USokK!O52E62;glnhV!tsfDsmb8iJB93DLIlM~dwR55Ke;Lgs@vt$<j
+zKUiA0`W)~^hTW}~*#V}UzT=du7m^CRrLdN2@lXqByP@tDY<ezxEO^Dy<qMroYGw&%
+zLdsONy!TGvH3>57O*~GyV9fT~)hZ$6L<M#<LM!E|T`;Z`Y6ZwqND@3#mYIg0bXA*%
+zak<P%5NC#3yUCQolb<k9k1W7TubT9mRDhp4xx}bpc}rJj2r_J;&O3@u$4tpMBrgwP
+zQ8P0k^ltciklo`!iK<*BWd#|+7tHe&B4rAS1t(l$dxAe7b884+A$NK+z%{oh7D)Ca
+zfUri>g`3RHm%rTkvzPVs_WuZV1+>GgI{(9;=<cqJ4ZlA*qs2=gAgvKjxAH0w6A*97
+zK|GnQh?l|{I^YUERmG6PI@hn_5`Yw3Qr+GG{JM$IzZfenAr~U;uo-ul{}Ld|g36Gy
+zzSCg$s&)guQW$x9$tk9(92VRhz2l}ncXAJ9o7TIU!s%wt@uUBSxSEWTgDF>z+8%ak
+zDk$jVp^nk}dcN^g{jYS_VHQ9U2VY0(8L!g6wP^{oAMK94Co97DKah}0n5}QxeP!4j
+z%*RST^c>JtOuf{!f#AF3&?#2LDnBVqR+$Ako}VJ`__JG6^j)i}4tNdMI2$3nh0gJ|
+z)T!#WR0GZhAVK2sW(4BQFr&EvII=}k8U=sX;s5aRo<U80(ciE1UZg8sdKaZhM^pr)
+zDov^&AR+`*q!S2;KSe-6=@5z(rKt!3DIp?FK#<;((0c+Qq>$u1!++-9nLBguef7-q
+zW}P*2_KP!XX74$BeLw5VO)x`9F3r!)wRJQ%H#5Cjios%y-7kzOw_c@v?*osz&}?Y#
+z+puXY8yUm)7x4TD-gTCb3G->;c<lDmo|>x#NS!=b{@LCXv2MWP(()qI0ay>&ga0-j
+z-i1ZJn-_C8;H^f@ii^Q<BA`f(&CK>YVt~zv2@!=zMoJh)#i@W7r~j&n4EyzCu!370
+zySfyJAnF#pIW;nfIutz$w-$^Wz-vUdcsy0{n41r$5{l{D*>W*Im)i$I<BP__w6E{K
+zKr2h_Ep99uz+xD_#f5GHf7g-z2eH3aHS8wS;gr}xqP0#_!2U&Ut>lk|C3zpPHlQ_1
+zJ7oF4dU1E~Qy66V%}VO3({bNw=)z&{*|Xtlq@$Bbjf;jvA9$2ZLE>`3n*wo<fROFZ
+zF5}Ctz=6S6RhO>z?-98>wW^&n6SA*Y72mANTFx}{x5X8Tga%pnzkEQ`J3`K+#~|Yg
+zY5djRvHQ(4wou|qaXXpxLV^bkpW1U;f&!ne!}mo>*vOzf7K+juG8H99YyX*Ge~M|(
+zZI=ADHl1kHeKZ7v!MH+ZCiI^2ie_LEPnR7SJ?&P<=nM}2CA07xhesk~`CCH{tI$MG
+z`-6f*+!u1nIDcW;2QnsO6Zr;RoCnB4!NLM@d6d(JE66+T*QOg2Q^BwZLe5hKw~VC}
+zy}LrEEnVE-#oF06T5B^u#sLL>y6AfEDV)*cUHE1L&7I&aG>&0A#Z<ooyE929&=BHT
+z81@*3>Gx=tF7rMvtL=0FNnSa8cte!?)+(zD@@enFO1(u?_cZ=7FmeRS_(|p;ga>K@
+z0qn+~0OylWsmr&+-|*~iaouKi!J6tdyjeb{$Gt@TxUkh;8%EZ5q}V>Ag*>jC+%dp<
+z7sZBM!SU!n<NZQn8Cgue%!2mXkfe|+a9V=_;nbm(o!qu#(H{%{FyYfs!(NIg)@AF9
+zqz=$!e)4In^O>tczMbc;=Z!BJwH3Oi;sjgqPCAT3(NRtLS$F$h()GN4%BdLX!`~_J
+zCi;P-T?6^|@!^L_=#MqnrKs`W7{y){>7bR!|N1>i<*$*AoiD`F$+ihhtKsSJqHlPO
+zO&vg<GUbF7TGdc84w}RueB!C?m}!+InA!KPF4|H|y^(Y#eZOZzv%*D?@8r|=AHdUD
+za<=Uz@|-rzZi(X5qzPD>{S-7sys9yoqmx<mfe$7(Ha7BHTsL@wZjIA&r8hjd6BOkL
+zSr{9SyK~XY8C*`$eTEb-2HLLxEy22XhQTK5XK>r!WY{45+s#=k_{@y^RwSqJFDdo{
+zPId`cSIhJhdtMO4dM;+o)--Pjo`0G;UCDf<^OQu$y&SU~*6s|q-jIy*ySO3wNxAk9
+zrLaF`e;590C9(;~cn1p~yB*exndUUf(CPSoc8xt40hb57_93c-%HIq^!$A+uEnkPf
+z&rBy-rZC4Du|echSHoLxgj%zK_v3wtevwSgZ~o<az>5!a#Yf>I!v$PqBR@RyrGWo`
+zhq;O<KP{9ZiUAeL(1UKh`h)M0dn%Hi4YUd0)CT_Iy<VsS@;spe9Zpn&J^iv+>AS@K
+z5yt-2V=I{2g#<oX%FmoIXCMRzn(7-q#n_(xpa6_G5EiLymX9aF@f3whqRR7QJ?@TB
+zid@U(1@<V8WC(o;A3Ru2EW<qc%G(rxdC7>UUl;Hp9AOsskO36RlRB`Q)0wjO6lH~2
+zAYw#em+3*f-G%(u1+Zo{Y+g%a&lx+KEu;C_J40)yG-{79h8un~{_F&UUESlmsm7m>
+zP;pETCOA*RWmRL2g6z+}%(`-{2L%cbAWULmT(7bf>>A`A@b-Pa{~J*Uzq&_31_u>1
+z2u|Bw#V1D)RqkS|NOq>(3rFqsiGCbSX1~PgKsMN!gx072!PRZR_v~G7oeg9gy8sqx
+zEn!aotn`>6A`>}U?;U4oe7ik|-v}6Fi_L8Syf}on6iwtpgHw470Je_IdyRYd4H8~`
+z2kpZ@LSO^%2b6Vt?v9s<=14AntQA|ou|$Y{s;1Id8EN1GyoX8{9c%f)_9t!~8E|4Y
+z7Ir_seU#KW2J8_{CKxsvHXZMQiosCUeS~H`ya!|Th+5q2GUAZ-*-I(x6FyQ8v9N(G
+z*v^2+eAzIedo|vdRM8Y_hW%iGy(rAxe}ToA69GK)58ibSWv-==abIG-KB4-$_7GXx
+zsqN1VINWRTY5T)Zs$ST;@OJg<YMY7v9jOZNp8%)>bN8rHZ`GY^g?53K8WSZl=J$8a
+z48Jjuz%~QzDi)e6trjN^YJ?xga7L;z)3HB)6Q6V7=?bK~ARH65yzj5F({zS?J}%g9
+z_IvJt;do~U1P9JV5C_^oq*ZLfU(LbMRkuca_K>jBKVSZoc`%+<z3^@El#1dUBdnMt
+zwhotxFujU@{E30)Bt`Uo^6q<%tfix1U0hPJ(NC797c}L)PRb}4z^`V8U1cNkI9=r}
+zF*?Oa{w*=$(B*n~Eos!4D1Eume8iabDsRG<K&d#M04ddBV<OwIan$nSUvM0)0=Jno
+z^JYP)^(lip0-aWcPfLe@nb~O<6!jo?ERW_)GQlsz6x;K}zzhJ^v4vjV5tyRwHdYT|
+z`(N`{+y3(mJ`1HNB}3IcsA0b9FG-a3a%!O)9e-d@t!q3>KtNMd(=~Qml^TSi-_=+r
+zCkVZ&F8kjp_fa4J02n-cS3W?|iLt-VPE(B4O90E2xDw9}t{7jCulk6kk#P463QPLo
+zN8G(XvD$)~ed_{XetDbd0naEeIJn^pO&+hq?$xji$Wvc9m%8kZ=GK`u3Klt+>K0Zk
+zL%RrUSdY)J3RFYPU20^0%;q!{qzzV$7I^Fn;pZ9u0j5B^zldy-5bz%{@I!reqOYWL
+z?sdLu1>54%cAsOprHGw1C0?wHT_Ps6cogle6+>HFsJ8oLDORoU@eR~C{vu7hQB%;{
+zdPUDc&H55?TPq{`dd!NmTR5TK@xwUD?s$jmF%yexCpy$7^@xj4TgTs7&dK?9*t!Sv
+z?XZQxRh_Hah-}>ED8c*(>Pxmlu0TWnkc?`e-rE}qi!W%dW1v}fe6q<r+rtYJOKcC@
+z&YV#)a{o%!24*^49a!1>=8x;&ne!Xr{O&!GlWYK1t?$13jpqM=%KRMlpN455R~A^}
+z)xAof@9gT!P;;?K@NE)ETD9uMN`&N#V*PM-O!+Y*MnC$9(a;-0vXrFVc|Vtut=T#I
+zw4BkfO6b71wW`RHQq*SdF3@pe2u>g6bKvTEUWu|H$8+pHtW}NTV|3t6Nkz#CiLu%K
+zkpMlZ13k&}BFANvvo;XZrOW&f=@4@+>!K>DRm&j4D380lI}E>wgm=%9z8~UdoBUvs
+zz{@)<&~mZXV&QxhlAAp?vN-`vJaF5;v#hj5V3ABrfcsfs?`;tj)bNG3uyGM(dXP<y
+zNJhIf{Dc(Mm_^KDeadxfRV+ly&Rx>O!irmLI!bQGF@}CctVr)>q(clOQc2F`Z=oLO
+zxNz~>r9N%?eR%GB^j?OGog$>-Us9USNOAl-l_&=|K(5M#c7B-zBY#HovwE%COEK6y
+zFMeW~FZihCNKuJ4XNo1tOk(&r8ZLBIy)I@nbG5>1G&~7eVhYIIgM$aQbsrN;sJbJx
+zkmL4ouscsi6Bud&IQ#{JnT+K&;lalX$6ntl3q*{7=&eHs`$0Y91hG~w@{(OriL^T%
+zKQ703i|~4;Ea+$4&g8|#=3Cpk%MpA)6C;^Q$iBTbMg|c#uk&UjSz_tI9T%BR(dRmJ
+z`Dhm&FZaDcY3v4H(rTjo7z3>%>Jt_&JZuA)GaV=TD9oHub%s{aqWrAfznPgNQP8@=
+zuHWUqskqHiA9w!wJVV*%tR?i{RI)$vySwYNHP%V0ZV_aux<OH*!2X&-$V4`UjEl)w
+z`$_T}1k3oGU<4}jHt1OJRkCr?#u?l%T{E5>O#Er+9_i)3fi-qYT=lHBg}j4*iPL@a
+z^AH)#Q3A{BiYJG(GJ7%8f&b#NV773k(eGg^$L?W?!X*hDFDcy@D;2$3TXN0~L5D^q
+zYaObPa_kKhU3W7slBaNaV#*2-UvW$S!(^E$|1&>726@`ttcdIl?0+PF{)*C@+fWnW
+zyuVUd?*~3g^W~Z=NcOQmi$O(jtH2aL!kLqfEj;Z&)II<24p%q93b45t+HyiG3>T#r
+z_^&Rmbb83!o=JL3*D+Z004Mm?AuMy1z3<K3?Z<W_Bex!Bd^&L=r$5wP%EdN{%xI(r
+zdNYW2<&<Awp;du8nOIaGr1C{+u)IOhQAE8hqCYs3sV-R5I_<Q<Q<8UvwT{i<5-%nV
+zB_e>Zb_|o!jsEc5PsWKc(p*4LfF2=j>d>QA%VrzV67GM8I3Ii&uX-ltc^ZT3vJ+L#
+zO5frC*@!qNN#okLnre{+>gPZDS8OhvVhDfzUN~k$<EVHGy_l|lVAy>V8xqL16Y>05
+zwQ3k#+ckXikskzLes@!vC*$p|DAOxS;cZuYtcz2^k<Pe&-vG0~MML&x)fvT1!*mGO
+z-?e(!wBoHY1KP<3(zb`GHNYA4=m<HR9b`mIw*t6Se4P2k#H_AJ72H*dVnXmAD<-FN
+z5qI11_z0J7HN@$rk~E{h-RsMLWHVgk(C_$l>X4VKNw6LG<N>2Vk>NqoR}hsT3i=ep
+z=Vxc*n_H>?F~_Vcty}zH=_m95P+UWJ(+pz5Cil7@D)!mb25f9kRP!Teq;1JU?9soh
+z?GjOJ8%W-UPxVJ2AA&a`Id>P<-WA*lNzU>T^AV!is3D|{&0g^-L0pvd$_C3jPA*O!
+zN%g9T*s?bSNIjIf>_jWxh2J0;*^zXoc`gF!YVEUiJ$`-H#4IkD+}Yuple#58367=@
+zs&f?Bfg4ul*&Gyo2R(UMK(o$8p|@evr59@7mn75{p=uUxV1KC+1ZnN1D1Q>n3(<NX
+zAuW9;i*Z%|QdApDrddZe;|i8J?I|tp>8+QF+Cog<QZ*lV6qF~jz!!fc^u%o-8-QCy
+z3=$eA^?;6w-aDReeB4<QGVpJ@3VIPc0?SNfoA;JsS#?oXYC}C+KiR60sea$!7vC2d
+zb49AAh8O*k+;#^cz;D<yNV<F-PZ>Mi18<&Va+$Mq11dc$+OOQC!_}Xk;ujkzzHWW@
+zya)b<kmCm&TOaC?qw-w=1|pNvN9@Fh@_TDYCTdA7#XTKKdh2Z0BREMeEgI?$yKPU#
+z)|(2VcR{5JmeRs;;&FuCS&P?{0|xX8|Gmf~Wo05;$1X+z$S}Oc<kH~b0xd;%Q%==7
+z5C`UYU=@g8<N5m^v@B<Afpk^&lLwEPB0a656Ut++e6;xd2aaby{&=nRuHDmb^73yh
+z9>x1zJ}0?s8s?)z47;rK(otX^VMF0cic&&kf<i);M$%DA8AzpClkEiB$f7Pv?^DX{
+z8I<0-LcjD&Zp{lfaK3^?_j3k6^H<w<3!hdGq}_$fEjPb7l5M#nJhPl|ig9(Sxh_y+
+zk|Zu&B|m_iKm|$3ASm|LilYy3S(?TOGXFZFwmXlTRwy8bZ`TKyGwEw&qXZbwx4cf;
+zUUT?k5aWB>e)?OF*ZIXZo#)LT55Bk<8ObqLKUNXpU^L1DCrOMrLcmFkft|T)JwqFk
+zMRjNXQSHwu+*PQur^ws8E~_6d<{Ohh!_0Q}>czjeip?jV64b}`wYTnr<?r|&FTSpq
+z@aVB-A;!<*gr;qi^RIQBOmAz)WgOSTu!$}c6V>1T^S4oIT}3SIm|cu_>-sFf6wIQ1
+zk0bjC^pG%8s9Pr1QCBM=_U6lVx-TwHLypYc4y|Mj?vBP`!~=DeD@s$I__1!zY!TYs
+z0|da}i5JB2OgDOWRFkvk{=l`vnBD5~Z7wr_8Sox{n(@?#;}zquBIO`94QMxQNPAO#
+z7#>2`u=(;2*e^ox<8+r*ZvXZ~b<*f)iu6=PcQ>=4Dcx|Zl>_Z0pc7(1u1{i5$R%Oo
+zX!Rmpo=#7gl<Rg_5sujwO7-$7Rh#<w0A(f@nVq4u`ms;4y@%ZLazA>V*C`1hfx*GM
+z4u$xM4RxU9jQ8^D5#hRJb#WQSAmru6KxOXh%L7-ZQZxutJ6wC}o~QLzU%q<uex|iF
+zD~x#u5h+&|Gi4$<dxX35J6<z3+GF(rF5}*0oq%kB8C7&%u2)fZfmMr3P?KFr_vDBd
+z;jpvRaEHCircL!jMUhgP!*g8LAO9W^gT1tF-u2v6lHX<>%{>!|HU+rITzG}<%1UEq
+z#YRax`-eQtgW+0=rtKe&Fvb^inM~xVeTTUl>UAbbl!t1DDKavAmB=cZK^eEKr2ge3
+z^p-C~+Z+pXG(@dm?wzZ>jVSYXTSZt?U`Hqqcp6DpS+CA3j%0Nzov$X}{Oi1tKZC?k
+zjp)C-2Hl%RUs1MXsuqPHFb$r03k}@uSlKF0DA<`^XH(4fta{GN|Ka&QqkB9{yw%UD
+zEYQ^imILLtNW@>#bDNpI>l*TJm6;nvQATpL)!I{F1KT3s>#OiNqWBDWrT|MnZ`1xd
+zc}JYzOVdnRY*Qd5cQ@jECak4JB6kEZG6RhE@klw6ZaUOuxQ`4P2RWP6V3mI>{|?QY
+zTYg(oO)2cT*LQ#R8yELIYNXnpa+2Dvon8k!wU5kik8v+W>ViU%T};7QKg6AozIOr`
+z1Bwa$&b)DJX8m6|k2G!}YBw^Ao5-L@n({ClU$qM#*|K&5LXI%WuDB81rkIOu0>&>&
+zGLhl^-a8Zn7}=jY;JD*zYIQuV{@HbV><ZDk_X!6oYN_;2AlDb^TjH>MolBbzv+suQ
+zcknD3e%#f~!%rNGNQi;2K}oO^B%aKrt*ED5ZwCJesEdR1C6n_-W8D(P!EQzFO_!7=
+zNxIe!2P-*^fDW595fkE?l)&Q5B36-N_hLm-0K0o2h7#Px+^M5IbUp&P10l-xu4i4(
+zyIUV41wEVwAPK@#?wRo6UEO-0#UC-@RB~^d7wL$T(g=><Z)}XVA;J1|))hnKGajj+
+zXBE~0QYuA)c63A<nJ@gY->n`AriJXlRj7nr1uyTk2lLANol|>G(ZEQNWd-1T2U-O5
+z-Kv^Cn;xX<J|^xLYqp0KW!to43$9@;^5bweyx9J}q?tNs&IHDG23$x<`C?~v1`Rm_
+z>3D^mK7lx9imp;r0xcT?^c97PigZQzQ}`MnALg|st{7ljLsFjdaMa&#fKF3Mc7KjQ
+zYf;ufdi=41qQU1uyB$iTL?5{6$veM+|DjdWW^N;fD6lgRG7xgPizB$bB?7JXJ&f~q
+z4XjEiN{p)>WEob|G#}$59<@%+<;NkLios29?Wdq?i?9l0><N-7qkV4hG9LM6J8|X*
+zOXDc~Gn6GPKDO51fS+|PAT^BjcIhj4P`ZR3w?#n98X@SiqCqn)wrj&=?k;Ua&)9$j
+z3uw)q!1&T^XtAd!C;0t^%O7oPWh>=+6q;G5U}L}HY96x$Z)O(flI$K&gB}gT1E;~+
+z5FClc8i&~rxrf~iOTOUV|0k@KZ^z~E7Akx<B=>xZvdYx2Cmtpt#yHR(JVmD}ANZth
+zg3#IUq7d#5z(1Ntj|891p_(BY`Fq?W9vP3k^hrX(+$011X(Ive#5XC)OMl=TbGjqo
+z@)o00OxAL7IRnTWNM9ARZ*OC<$jP0A*66EDf|}9S=R(M_VU}wfIU8Zt(a>NWbUy-I
+ztE?g%Ku!Hc4tkagUf9X5qFFEW{jfK}k#_i}ny!kIbdOG(XS|vuiqhdXycQ^h6qqkD
+z#P#Bu)w3Lk^%$7oxq1ivS-;_1@#}ui=*HJ*%(+gt>#q6G%LJ+)o|3$j2R!7)fof4!
+zoxw+-b$AkbrokJYelel4%=(#l2RRby*><Hy@bIBeW^F~(l~#IbN~BAJN26yW?O3}H
+z)3RILM&>dyD$WPmF9E6SVb78E$7hhsBnEz;r-AbNi>W4FVK_b;;@zH*9v7w7JG1>C
+z=JuY7i@;l!=VE0)>$fEcHQ(z=8#13F-GPv4kVrL<LuqeKU?}@Udk7)HDp09Q*YYR}
+zQP|x9tihWsLFI<6`1J#|?^j*M9pCg{*kAft|77&zJ+*z*FR@7Kx0o)dl@d+<*z3CS
+zZKGqsGd!dYaCUNP#v`v5gM(G9mDq8}Dq7(t^5;voy;QEFu<<SW{u#@bB$$h2@P?P0
+z-7{M`OT2#=>5$4&&=ywIbC4%a*jnzfc$nGJuty2|rM=n@yqvS#r4-_QUc}HaFLs3|
+zb__^lO#WYZgvvw@KJp?Cv%foYm`dq-F)}OA{ZpFsQ(mnu14sN<VUa0;bSUQ#VwC@x
+zR<37xH`u1-z_<$x(2`jqpY<b(EDpkXFiY(OELyEx548g~Hl}R^H+Du-D!>So_)W}$
+zR$rMWKyxq<;OITJ9RZ39&*t~#sSOw46VCAJx-;(G1L6593x~AoY*Yg3wJGx<>%XnP
+zMGy{GYcnO$eTrV)>+P8mi!OyHSN&V#PSHKFkK5x(f2IY^9|`9+){?(`A=ypp%RQm~
+z2>&1Y3yb9c3wN@*&Hi`O<QpFO1sIn_Il~2C)D`Hr#tG+zgu_-^ix;{>I6jW9eQSPp
+zDt+W`4tt8*TW)LE{O?gA_?c@J%mW-Kv}uAS!I~1j<-1P|e;XugXa^_(E$quzfR_1q
+zE{{J`{ZZ}he)UWbHv3j<Ta6&1D=>>p&}Qbsd>hF%Sob>xO+AGh$JrYm97I$s4IFwO
+zES+xWzRJY-MrQP`w`cAXt-}<#NV<>p>P$?ac;w$LlI;|D!T1hjMjz0j6|U|y*TOId
+zdmhU_pROOR7Z<m~Bu(T4vwA?85=&k2EZmDfDf@qy7G@+3r2?NK|6xzz%W!~rQeRvQ
+zg0*xlwZ-n9_)Q+X+JdJ;knNF}>R5t=VV_HtOMI#PS7khMEP2ow&ggS}Ylq;mj{H#a
+zE;aWp6pAK;iowsAU=o$afDY|+UfZX|apwrQp95@!^7#18*L(iy@wV34Z=V92!NG00
+z-r%l%3NjktB6~I^9PTxO-L3+!i>Zb6;LjU?&hn?Hl)ojrb|=z+4r3!0c@HQaf{P!@
+z=XkfrI9(N+|L8=fE>s{BWI}-x6y35t;u%p;r{@`mOXvBRh;C@%1|UyWcLSc<(P9HO
+zO*Dt6YbG%pWU~SVNIlpR2VQl)lF*+&Q_UG$0Q`O%Hh@qW20P}0p8=lL=tZyryH^8p
+z3;sWzdpT#g@)X&?f7d&w-oy^C&<D=lj<lGD7oAcHRiZ*^{9ZuuDEt}iRC7o7aTEvj
+z7MB9Giw9N?BoKESyK%2JoY8PFY1?a+oU1pHSq%Ix|8-_`a0U%>ZY6Fi$Yj9d-r$jy
+z?6#|K@Dv4GYNRx9>+KxaWec|2Jw%OMC+GT;N4~(7%#~cQ=ox4(C6;^yszvpZ`KxJ#
+z1n-UGLK0{kdqnxP1-BW>dXPnHw+A{EfTfR=b~kw7H6TFg%{b-_88c3aEuch_$hp0O
+zZx=|Ij2ZA|VCMec|1k);jtHmm!)WcwK<GAH(jj4mc($BEYrh6CXI`m3qw_|eQzKuq
+zXplh@2BXLBPHvVoD)$q~L_3G&_I)x=dsi6zoEGc~7tv`^hS5$rn&LlCLrq-TX>sk8
+zLS@zv$@u;wj3ZOy7vSI#ZDjYM`!w{qGN4}SpKyhrq)R}3T-B&vK4Yp6aL>Z7y0=r@
+zoxrvDO*}cbxCT&n6`1aOh=UHB(L#=6OU~3?YU+xPg*CP0h>W>}kOTT!Hs+%Lz|#R|
+zr|;{u*s2Yae|V%IdjmOomZDHR3J)oMVht>PrnFCkBc*|j^gBA>x?<qr&e_~X>@hOn
+zZO@(2Gf8#R@k84XT%5Xbk*5A6h3D`D-7eXML$f%Msfbey98g*|jt3?P#?<2pf^qoa
+zp#n7S=&)ZBstdzOLV+zx^Z=8l=o)dSwoyHA;U$M~S8EtTHd!o>ujKz4P+Z6L?~v@C
+zP+<$O)wjs)d$bU?gDse4x6M9m4f!F?nzrwp<oEH(0zUHO8?AjZc{GGp{0#Z{ZSu=;
+zOr$IzKWs{kOhP#VRE*@`uG%&#x;?P@YBWnH8`8L&HWXR&;%gOflx^2t9mlyq`bisV
+zgr`ajH>!7!?DtSsez|l2M?)IwaisM&aQDdZg9A07ga_clhEc_@0%vZQS`26jif(B-
+z&>}&hL?0t1*C_;-F*_&@i9$q-#(f6*x{CFI{l7FDJQ9};HjpS9F;&DP*Q{$o+|cmA
+z7TQ9+3F6p&B*f&|uJ_Tk?p@RalTpJBWc^vC13n(SSk)l-Q-}VP6pI-)(QFfFh#+zB
+zwLXfdht)DzW&g$TDZ?Xw?o~Ka2IG0xgovM!OwtHCK?=*S!_yNswc>6~pV?HT-^_11
+zJ8x<)bgOM>0?uNXhqMsZP-o;f9C(PLpiPTy*#H7?&>uMD)h1e{Ggdz8nHKQ69thos
+zw|f913wcd2nm_-ye8{Lhbx>p%Zgc&=<%fTdKp#s4u6)QKfrb%yiqioFDP9Dm?CQ3t
+zTbv+^2jJl!dN>=wb3$HIlrv*pwlA>hut9iW5OwGa8FT%P>s3HEd@&y!mbz*3jr4jF
+zoE;-dJ#eH(T5^|++RakV)WRDiP{k4ov8e(WJMAI%N`YyKqG|Zv2}MDW1Y02%O@S)_
+zV>7YF5xbo}@0?-DQ=#czp~rq~;2zPsaq324SnV%wWE}tWYL#{yy05Ira+h<xd8VUn
+z<jh|u3p{#@8u^l?aT23G40z^)4ahcrQTHTA#nzA`WTR|6k_l3XPn((*Z=(IxB4G~C
+zyme%nHp|X5*tQ)+1{rjW!WDvR9k}<;_*Bp_64ez5reWk0A)Ec)FTga+_ha`Rc=*R|
+zqegg>-L7}bOI=+Y^g|^whSISL->js$*AhPGdjQ|nI-(1J-y`q{CaZtoNEj_P;Rtm1
+z$yDPg{FF+@N0O;z68tpYqZd7MDu@FUPDyx;C43|~-h-~`DRn3T9!gCG17n!l{JBLk
+z|1lEN6??Lj08gN0CrI{HcY0p~Ea8n+W}owbPsm2-|0DF{H&r%Gwh41$&N@KV@#*i+
+zcY}l1$y{uI7C-=XZGL`1AsnyeYO=q-vJ(^>EPtv#0-u@Q!C{)Ui(ln#B7=kDs6TvZ
+zoh{B9>%q%rz1Sm?9hrrPzGpwj9pF2e(0{zXTaBRo#A}3uN65Kfp|dvb2~^)%Zx~H(
+zFEIFdkBHv}e6)+>bhpp@7wsnr{s6p0jGhJ4Dt7)Sry#!qk_VJ;m#1fkj~GsY=*3VH
+z88n;8*(d^Tdx0(WjcNl@sSzaIy?#6$K8IlsSSUQ`qdRqK%s5y=15}lR#tUG!(_N9S
+z7h?vjoTG?I=rNCkY^qBg-2Ak52L6dUwTl@`=t}w4PLtao-PKK;RxG0i&^0fTg8=3P
+znVwpT?tbH6c#uh-LL7yn@Rjb73GKDtCY{zR!BFoB8inF?86wd)=6x=Kp+}{Ebb_{X
+zi2EVwT&m#?97UjD0j+4gMpL(BYH;;roq|vdjep*|lP0&{xYHiTLFD4>r&-S)l~ThR
+zE0D}T;4u`r{l);|yqT1qW``=!hwITcgwZOOy(^GJVo_=#UIV`xP9<gGHSh`Jp{`(w
+znNr<d%of$@ECkS81M$9-pg6D-4!T9v(-0jQ>C;`&eH=w1T6e-9)A&2RgQ6bL_|I}s
+zr?*Pf>jeHDl_SvFtAAlTGw8x)%wL}f^09kVY#Om%+mOYlc^M?QxL-MQIy80K_yXKZ
+z6sHoEQ+pDmh=_z}Doh{TjUC5N?9q<!8vC>(eB@rjBo^vJ_3ffnE&*4+=pY)vL4@3T
+zlg49F6KDl`8azQTSFe0XGi!&((fHe;8<NALU|)g?*XRh?mr(oB@+l5FOI<$;{YeXP
+zG_xY$_kjg<8m}-7-W`Sa$t_MpXQ}hxc8SFU4bN6r+(PRIN2+|fdcDcFQE#tUUqbFx
+zF@g*t-8y_4uC-|q9Q6+@n);#MWK?ogYq2h2kgz!eeTCN`(b$0yFX$p$$ow;0e=P})
+zqb*$Nct|s&5&5XhK!`-6A=@>6?4o4x3^{!h_Jk@<ixM#axh8OX5KL6z&DLdY39W!m
+zBhN*zG9;1gkAsRNl%@*fKwZekdP!&05j}CWIdzi)Yy0&_tH`8lxDreC=d7mQ2&+Oj
+z06Kx#!wRvwgw@q4a_<vr^a<51_t!Kuk{~<-jU-%U+oT!vhj9}Q`(753`6EplRM)$g
+zKpUA(2ks;gjyw+*t;z;;PSaB>7<6e1dy$i;)_Eq=@p0ia*GQA^g{2#r5d?#06e$rC
+z?)zK{B|Q{{1KJ81cR;(JP?74gqw6JIl`w`!Zm=s}nT@CZp}s+}oMwIl#vivnOBks1
+za8m7`l!Zf`Bc~SPbCEgdXdtBPK`r_REsjRAKH`66_Gzh-obKZD63}V13$C6c*&Q`{
+zqv0c~Tuo`@^hPKYd>NpSNOni34(;g)z{ENMk^DPsK8zAaJ8YY?^GJ|1Y;{J%xq5E*
+zaL^X^HaP=n3wxt3gZh-=K&5GLVgIJ5740xOb(dOzvg&z{{(2I3Kry{I@P1SGQR{uU
+z$aJX&wot@2cx;u7>)mX`B2&$#!G#pr{xFUW_{ge5Pa17uukjz~VT}P0c}Q)dtX1Hq
+z!G)WVo06)=B|%YM@IySJ&{aTkbOstoTj=QeY*I#9xE6iC$C?6rkmn9~#&y)9d#Mc&
+zVM03|*-KSVcE{*4M&b^Bk<7U)K5XkIFldw0PbF#hci<zs-P#>{__Mm8waMv?qZZf?
+zMke0C_a`PZ*zZ(9+CrRh7k$9o>R`SA1r{Cm63{sfJ{C1GX_QjM%2cEMPa`<4Zo)?d
+zyDxa15ZQqciP5;I_sBM_uX`ktpbx<vBDv>61U+L;PZ7quYkE|yoid~b3*bd10ge{6
+zveoaD!#0XRW|uRTkNQG{7J30*X3<|t!9OEKqR+wuusWc==W@}j3Q42|ABz%#S-i@T
+zIp~`}h)BRL+?x0dD>Z>VqUNC2Pt|&c2rfhrj;5MCB<cMVdVcY7)HcCdz0wLU*z@_L
+z8$PNY?R1)imZL3rJkY0WjES>M_?2{#`)cVuBd<{t*JkgasDDu2n$htQyP}zyi(Yt2
+z3=Q*zy5`7ETPT9E10g5DTpH^v6WA}*Hi`ky!>HGQ4(AkSV@!gPZT(|-0QU0fHAE7+
+zlD1GJeWWP3Dd}nT8PLgW#3BPsb|Ujl95~4sIIZGTV<_=#;|-WPfgQ;{wdkqS&j+7k
+zOhy3DPUyzD#%1p;sGbXJP!xXk87WeN$_|8x)a=-O`I|Y8-JyO$Po2I-Pn}x!)Drl6
+zUd>~8i?lk9D4&03|D<Y@(>dvdy$D1PnkO;UY9Uvs1|2c#U4i_KC79HVgBE!%dJ!nv
+z<n&C9wPf|L2cHf|!6X|uD`S)J2Hr8ORe~Z{<HFfq5Of>@O{sVjD5dC#(_m74+|Sdf
+zTvRu<0GGzui1gmJW2N3tFkiB41E#lX$=S-s;F?w4>EcN^!1Dz!iUg-8tkOJao~_rN
+zsFv%eqwC0*{WDv-T?sD%oy|sB6SV8lIx@PhxM3R9egACjMQY#K$Daltx5t4qP%Nj-
+zNcbL<gu7djIq<GwpFp3&BYK@$&1dIt(xKRC5!aagGNzgR?KZB~?glhq9QsHLWuW47
+z2a3!ZDWXdd5|G?hMMs+KxcyOSH62r8MKBeo@_LK~{l6!-tRaAxRNj>z?dqbe#{N)C
+zDaF!~ttrObyGnWD_r7-&p_*_AM*4KetXy7?zj;2+4r@^*s3!6tBmMP^RdvL=EL(si
+zckeYsu<^VkBSguZ%kx678e%9D`khCPcg_B<yLq?`Hmhgt9(w?j+_95@0z~*^^bZR^
+zs}{TLt;aG5T>G&(_Y~@@>DSDfRbRngZG>mS#J^WwhF@D-TU$|VjCa$SP}@nuf<vC_
+z6_DI9(OIJ@Nh_%VM3|vP_$W#DHSDYV<uq4A(<=w|1^h)@@%B$%``r2#_SH1}R@f&(
+z(~1q_)wjKY?^m3Eb0OX@ze-t#T<Bksezj778o&Sw6ro{5AwV*)^^)FPc0TZgK4~+0
+zu}TWjTf(Z(6mT~YHGrvHw~fDn@bHVaToAC^CA=@W>@jv;mEiTy#>TD^In-J5<1&*t
+z!nZN<hTMt-{y>!w!(woRW~9gXG{Ww1T0kW4>(3jgR^J>G7dyZYq%t6Q#Eq4iJ;u~j
+z2^kX1sWOP%Sc}SYH^-Dz#pJSA-X}`#Oupi0?J$4n*kK|@PnXMoX-h;X<0L~&pOMj9
+ze?Hqb#%vRNy8N%w9E{}_Hy$?_Z{tzmjT-8ddBqbgg<@HI!us<SgA{uCK{yJMvGNE+
+z`U;c1sR+sNZHs(3=&r9^d<+R)nOpuR2Wp$iwv{kb_%^#shmbQr|6ITao_U<3Pu^yH
+zmRY%c9&;PR^9(G(DBdeA+bRIz(0>ycYtd10CCg&WN%bTn;|8`jup}C7r-uD?b#y>a
+z4>7^O+c6`0fES(*Us!n=D4Qx^D6V=OW6l?c&KLUSnP~5UeSTRMVNs!Ls;C}yQ6vM!
+zQBea+B?=&Deu@x{gO^A!dE$evF3;~nT4#@+Wh>x)V(2RZ$z1EYRzTuUVUBH-#P)>!
+z7kKSEX>Cw`vX{j{Kpba?xh-%Lak<D9TOk`tc!NI3RtV~SrjhzUZ*rIY@nuE?VHjgV
+z-OjJVT#EJmb^-Hm@{?VO;p;-Le^RL~%x*7V$(6i{d{{4e5PhiLNf;4od<|_{i7`1^
+z8_Zsk_Hwx_0m1x(@)l?n@lyt~M>+)uIW4f~qL@rXE6!7Ho=l^UYAooX4J+>)A^nzF
+z|J7wCPP2DapH$vVR%~Z%Tr)M`v<TB!Ub^9JcoA_}j0w$pqx+cX`?D~KOW9lrf!-E{
+zI@#ZFhh)A+g2{KOx#y66%sPh51@HYuE|~Lq_{l<&p>sAuhL~A-N^>q$LYk=eF9+p!
+z8I=+v%FXDK-gxf!*Duo3?5CDtr+qx<dI*<Vu4BW?<q-YyDDW3urMIX7yNLk<zCgE)
+z8^Ijm1t9^S{q9g@hjb=PNm7@HO<^880ap^TWM7B!h$VpyF-APV=kJQ63RqvukF{9C
+z){9eK*qOgCE$uq~gPPiS^U7M5Ye1w1zpHxvKD~4sRP+9V>|6jdaDo#5<&?eMZzvj2
+z=$12XYo>OeFYXEbvJ|=qWh!tJD>GjRx@f#R3|SIf%eW4aly>RZ)uNQVGSD`;mpsZE
+z_^(`5URf$S%PA$7qp+~BaObD;Ck@lTOcb-2qldY7a*Z|;V<y_Wx-yqpJ5(OM{^i85
+z?@eFAbNVm-K_vhD`M9_AUK;2k6jt}2<NM@hq>yXyz3{#SOu?;zdp<7T(679_i$(P=
+zY5sB>A4o~@@PkDQaz?pXAkgRynY~L&T!?*^x#z4IWpY>IH0{D}#&>vp0Xs6LykL~9
+zNSv|OlhM;zD0xL_Wn6(3R$idZ@G@eqbE6d44n^&z9P}{@TK|}ha_Pl7tR>b(3=eLL
+zBffRE=T{Ek`kWDISoPvQ&G|G1JDqKP>GRWIUU%IGk`h&Fe;O<w@{QtjHH+sK7w-rz
+zG|B$*{`lZ2nRLSd0{cP@O%s0n_lKp!I~(HZovb(TKE+CGv3j?p(r`7aC&bQ2a``1s
+zcSYi>8+VYnlK$O9U5Zeh#XsAc@$$sMxn5fZy&s=BnC0fuTi?&lWm&nRe6KK82kV}6
+zF!}zJCuS?W8$i9P*!-?p7F5u|D%^NGisAnGxH|4i9i_Ev#0F(9H%7>Nf-y5v@5e;O
+z&Ch%q)Deqr0eyB=l`;C7M8^YhMcFGYOtt2jRuB!wa4TmvjkHug`i?J)>K8hW$4V>m
+znK6xmi_f9so;j#v^CUv&7GKddn5$uw%>DCms>OLi+DrMi7Nhe1+&&7&cA9&UP2tpd
+z+^`(?dx1T5h4*yC`HDnyvnI!hfyqQ`HH&4#cUf&EcXC8`OtcYgi_g*^CRQZ`Lqkzo
+zkf7MY?<=_v-G5vnx~fIhv%SKE3-ht<@ZA_nlDIzQvz?NBY-lwg%ur@E9ymR(GX1gp
+zu(VQsvQ~lU%d0TUT%({j7}n4(<Yndgk^FQLW1$^(o_r}qw|w{Bu%JI1w~3S8iwV6&
+z>%eh}4?9~!LHPU78xGJarUP%s=jM+fn~(=Dv<282>UD34Vc%*q67EhhA#a4OMAC%+
+zbTG1MYOJl~`j=^zu0+H|*3~Xk{)EUA&E;y$RUohs<CdFv(G^YUi_`Yag3lOX2x$-I
+z3SO~-$o8}?`<e?bHevj8`#P>4o+e}#qO7O;w^Q!fzgCiOrBVB!p<7({{xbw!7`dJ!
+z|1T?Nn?0?3FU)dVWlZ+^+$TR}Hd~Tkj=c2AFPE8PCv5v`)cm(+Y2{4?d};I`ZTVn%
+zC9A7d`KT|tsrW~aeQw#_nPA+UZ?q3~7#j+>ZT#n^GFt|h*$(ovT$CVum-Vkf(J`_^
+zsImx^SjqabLo){&c}EkW*<^1d`ct&yw&%fPr<swJjR5wx2qT1MeBAqw3|sFEkWQoX
+z|3wH@{)o?qs~$;+Wk)<6pG7~^kC|jqlOxi7<UXo3w@=!Z({me{l_{@9hSx;h-<ZVX
+zZJ(=s3XIV*GeUg6*ZbmJvy|S`)?elKaP78;*HgS?2P0E8#G#mKKq2|MIw^>MP4guq
+zlCjao=-?hXsW=Y1ukJT9(lkj2DUO<*u|OK8s<}lak{Qbuz9*sdQu>c)XWT#RMJuxW
+z(0nlPh3@<S#&f|QW%<D7&Gq*KRm$cy(t0Nw%*&cTJy84h=CK+PZKtV>$=*zS|H<47
+z;uU1>7PHogjMTlm@UodVu&}+*KJ+sk+x$VmbZA|-0ACRU++^?NX7h!6m~Uwh+AOn#
+zo!U8)9G){EK65O!&RQ|`YxQ^KS?(7dh^-kjWU}wFX2jzsz3S50G^u?YiSr$<o!2W}
+zCwOQhhDpKC{@sAL7=G|k9z34I<CAT+WjFexuFOA=w9!VC-Dc?SH~4P+gz`>@x$F)9
+zPhpPQ0#;jvyY3k~d1HnkPB8i~Y`Qq%$bl{NI((^HEmzKU!VW~=acx(4cJXwQ;q=^I
+z=2Z8coCw#uhegb_A7oSA>Bf3KxdsIlIyP;~5krLv$?%tX4Xd8o^xe4Yj`)=IxDw&4
+z#(zEYg{&E#sZ~*53Q!ztHaapC-*+gV5V6N^?}SCo6uJp%6e>1p-8?M0>E#!cu7APq
+z#YkTIcAw^P5%EOn?JwkSttid$DYlEQ9nhE3FCMM-rd4TiABviWRFwZ@J^g_*iuIr6
+zK)7T-Yz{$YBs+9v`aKX4Lz@gFhzQ_=(XJx4rQM;LtPEZu?OLxB8!q!HzPf2LW|XTJ
+zKg?*nDT^rJth&O=k(BqZTO6exv6Xg_F$=;a-)i`k#N@<|wV3+N$Qdggr6qFX^cMCr
+zebGTUmq@G^PubXcU&6bBo$@7{%S(CQ=>8u|yyu38us?5ZXw>M-E>;H%-Wj3Kd7+bg
+z_uwV!(1&+a0pTawwa3MhwKpg~*<9P_hZELGHdTIX>do|@2ANCIFTmMu=Gua~_D(3X
+zJzT8Ws%CgtsiQW9H%>s-Pt-bj=~K8!s<=ey>Rr>@gTlO`(ecALp{HX0OoCQ5>7RDX
+zr4^q!_x<*eZ{~$$Lh9^sM#{t}yQzj9#jgssy}qda$RJLiKUrag{{=-eFI6)LDe)%0
+zyLY}QlYf?nDbq1kmizJW&@lLAVaTGlf$GA$)~5}%ZWbb`=fBTsDdsxax9<LUm{)o?
+zP1KcoBR;0pxMaO9AT_{*wM&0M`cOs5c-MP2DqI!OpdXo<Yikx8<|N5dQIjsWIpv$q
+z=$)X?Xd%xM4dG$_c)_>2%g9Vd05S6Eirx=rHvuo6L5L$>L9FKc19JA@NtaTTA@SCE
+z!|%75lg%9E(CL9U#+2;y-xWJB4@o7#^3oS}w5JE|`G$(-kKw;s`vtklG_`3w<4hlZ
+zei`e4NZMpB-E!hv{tU7kV=b~uj*+LEjWvI+>uJn7{p230RL#jbCOyPv{J1JZ^Op##
+zMCH5GO*Zb1#vSIzhBA;)x~i~mFCXab^2M9N4EUTb8t8<VWXc%sPCsw?pzCSeJS&6X
+z54K`v2z9u0S;=Y1bcuYzIAS_ePi4$0e^=rs_%*(Ddw5EY8l`3m=T3cVFBSX-6)xNe
+zRqU5w^Wu?iHKj|7b7E8db5-d2M&SE0u*Pgwf|2)yK6SmiwAB9$K?<Ia5_vtoYII+B
+z)xJdsOv~*{ja6+ADEC{=I*A)Xt~_&AdlC|_ePR{1+`j57C3Lep@nz!|`mEd^<|M8$
+zk@fh&%N~uR4>$J4I!kBacD)lJLTd9eh~PK%kFCC~r9sVAedp5In?Dyx25kM(k-M!w
+zm9JJMQh=$dx}sldJ~t+*Z4xu(v9F$jf>c9<%c_=O!Qpx3zc$OJmoB_bwK&pkV<l+W
+zO=jdpKv*>6#$G<Ex%p<>4D#7br;W|4>Mbg!+;@xn_Qc{JeL1}xfBRux|2f{Cp{Zn5
+zuRC*!p$M8^WZbI7QQj4ZLO!>3Zj)+o=ncjjSiPYFVQ+2LD>&tpN*xWkJQ1OO?SxN^
+z6IR%spy|geX(G*pImRl6$LV@5Z3>LwpL#kihcY+sC?TLWSFa`}9PvU-JUjFd=O<&O
+zqo}2;1)WpXcilcPY};4GH1a|sg=3|OP{@uZmwkd$8|*bItq95CKo8s#lC@;Gf6a-D
+z$<lF4+#stej*m%C@lKPf=G9~)NrWGtpw7SKQje>aO<D=gtjnHzuTd4{Nhl7s;HwZf
+zGhT%z&d=<@47K1MaAsTmjaYjthOcFAZc)6$F|Tev;}L$&I&nJ;1(SI5^IZCfOxo95
+zx;E^2a&COgrZ)GBJ{O^aa+q1Te}DKErSS_N_SS^WOZ<FTEF!b%p5uqVzU*w=KeWV~
+z!*7{~n@yo@Lu}*ZjszK9TyC2Vb4^Ztedkzkn<pkmeCpDBfnnLIOq6jea}y*l=!rT%
+z+ei6Wuj?xwH^a0C^L>9*-^%_?F>|P@y>L95TpF8a3<*Su96z}*EMBeHo{H6sn7+sB
+z5qWy!g7*Z-;icBGRK#o4ac()v^QH<UGeQnyGF89M#Wf(%(NrQWKjh2A=hvk0MXvRr
+zmFI_*B!@4nA2E6B4IS}1_HVf$f&h}9WhAC+O7|v|Wtd#v7b!vQ2uqbJ%G(UFCAhLK
+zyZyLCq^YeJKin$G+<Fo4NYF4tT2agq5&y*Nmw#3tf^KH!5jaC*#^dBtp5>2A#9uW@
+zk=NLFzq@Yv*4}<8tIYiEk!9EhBGc#ix~E}AxZUSoOQkg4j*3S&v6>nY9?z6*w9D9a
+zgpNE<)YuwwC;B$swRoOh%n#3@zF&UxNpb0>0VH!O#bhECHCkJDd2sUW?V$_PTrF~X
+z&5~v5J9D*+R$=JS7(VgJ9?7!`oUN{y)Dv*#X;ALWREqsp6ma2=05S*V7T4|0h~d&!
+zRq|Id*3wo(pnF$@JDK+Sh113ze#j8@<T`A-FCY+RiGMFqrD$WGc;$uQ|JbChb$>Ix
+z?yC+nY$aS;d^xJhh*7=I7x$LWO954c(pO2jB2dHlY4K|%r2k!|`-7^y%SJ06f?vO?
+zF7IowBMj1V7$u=8Gwe~<yf`6#P8=mU)9I_lER=3oroIrP|1MIDgYqDio-Keogw0ro
+ztx*tL_RU@&8|ZCe&02Lagw0qzH8U3}$kxK^QTnd{wYvSc?&-w}y1M52x@KMoN2&r*
+z?+G!A#N~<oYp=~E-Ri>#!4#uqv@QpSt8!au<m=_Qx|==%Irs$p?wtDc)(y@C3E;em
+z?bM7L-nULFWlEJHN<8_~y8qgAjJbzz(Ou*-cIU!-5aKRkjFIIH&$X0&rZN~R=m8_d
+z?-?%tg(?`GANVOqDe8^LdlWt5i7Bi4mR1T1Vr%|?D0zpXH;a^J6n=hDYK7j+LR#Yg
+zv*q>w(+&II@#^g@>`jw5*=fS?pzhu@OEFSfv2hY)yN{I-tYmfZ^GLYnYp;TXY^g2v
+zRCyxs+x%N$m}X2_d$s-L5s@quOZoXN8v&EcBh_YOPMj84ms_879X;aS_yC#$2&xhG
+zv=F3D<_DrQQXgDK=!ASwwWG+e_N6^wmC&w~w<)t4JLr^TU6JK}wK<O4<~JQba1v8}
+z`M?!_aNPBBZ!mjl(EAhQn=dN_^AU-R!`V!(biOLQJ)vNyvnph9)v!@w_UOt}-e0>;
+z9YxELPbO<Eumb-|Pzl+lFtes}@^6+CpD4DMNwgXKnR{Z6WoWl6F${Y4n!Sp(o{ctM
+zLV?}#v(Cny4rV{eyUIjg!o*>b8vXW`C?poKaiDl&fz|q#gJS9Xg#mT7xoZ5Oi{=Ls
+zB`eUZuk>`KzK+0o*B{*sLvWU>A^Lr~+3@hgu{(>Oev8dNH@DRD;I)=XV7iWND3?P3
+zdh&F@MqwIoH&WTGrJ3uTwr;Ba?eD7TZKfvBPjdk|Vm;LcS+b8p$7LOOyfY?Lt&5m9
+z>5bUntQlyBp-M)LJ?kt+Z}r<*vd10gyu9J(_HZ4&dPCn+B7)RXlsZ1O*kA_++^xPp
+z5FLX!{L4c5@nf0UHW>q1pMTE^`l2e2y8Ts-J+iFX0nNcDu_n2np?&RrOxDt*y@%0Y
+zsB1Z@Hy#@$^_<gX{E~l`-IemId+w}TM*9UbZ>I_uZ3gnuGV!ff#qk{coUdLmN<tIC
+zxRKr-Z47VJcQ@>X0tHhEzC)RU!?2mBNvJnLtkmRE*4K3kb1=1ePoEM|{(|X-rA=NB
+zZ?iu)(Z=y3+dqonYfY&r;`B?@>HpoW7=L^<;UDQ(akSm7fG$bLf#bb?VZL-4yzO<z
+z+~VS}A?QMWj+_!LcjbB9#*&tqZ`KIQT*A>qVTsqmLg0Vj<BL#Z+f9}!w{jupxjT#p
+zf5s1vd}v_m;AoUFyw2KX_s9bK$);~fD8gX@w_{;!eck%0EDwcWj*l4gkT96N6lHek
+zd?5nG_1a`iGX7UucfF_2)syjuqp>Bz7u+mXDp?FQe!E1ldbMQoi$TFjad3HJ_LD(e
+zhIA4_M-9=m@`}mJuR9rRI0#{=c$p7D|9gX4{ln_C|HRYrHpSksG&4Ef=IPIQOI5~j
+ztC>Oium8Pmlh$L`+dfGvc&J)J=X{_Zwfz0T&qz+N=<J-z(k5@wxKt}QHk`<R&P9y6
+z-0c-5F1XfH+Y^z<n5!CZ^6w4G%so8x)qK}6!|Tc@$XmMdM~>&t7w`I=KPXesVr02U
+zmyAzN@~^{xk)(I*s!dSfbP%*6ghOh*xeRUjJw6I`Kfo#&R+DSGesW`rxu%R%X3x4D
+zbwV9V?5`*zDe_W_rXOTwA7#)9CF_~Fmni6MRUR-nxvkQL@cr29%lK6QW#+2tdLgOM
+znicEQAl=Gtho#0yc)i^TNoIlcya{nbr2Kn>3ODc%O%u9#ufIm~KlrZdWizQv%02Bv
+zW!47Ka0?&ck{dVYl@B-V20!oi9BDq-Hm-heX}8YnG1z>Gi0cbhQsqOuQa0h;6Rc-7
+zp4QpWZLYt=@q~oHM3<n#;_ZXExD~%C78T!al3R)9LYQr}v25BsIN`Dgi?hs-xsI()
+zbY_%v*R6W&-*Q?c636(zc=@WJxPrD#WCmt%cXxLW?(XgqoWKwuK?VYYySsaENFa~|
+z8$37xg2O-vP8b4&fdJXc_wVl2?%nQxb^26Sb)R~x>(pcY@<c_KDaR@Tp`WdaVz8S%
+zg&9h0$e>w3KjNqAuYUX;5A7nr6=Uyz3k0g2z2Ka~g_mQDDI$}_@T?xkAG&Fl0qK&G
+zk}s5-Crx%a6%M`H^)y*ov_Z3_txv`IpBl}XP(Cf|4}OZr{kxzv!G<<&U<cQqG;=_k
+z<O=#&0wv+wc6KC1F->i5If)4ts0rN~9ujSU{<f|tkevdU(ovV!y6T*3Q}CVMD1;#>
+zMPUC~D6-(8pBZfb(g_ECOYg#j;$;XfNG`j@u?Mv&ZZvH#nMP<|w@|Y~lLt8`1~Pq?
+zBA>N?E>!-T#x7NKX{)O#r-I_^p%nn0ZNt4W^zc^+Q|7rp*AbZh{-Aw}uLYUj_;QQ=
+z*$PKc0I>5~Hx7XhcfP5wNxPQ9b2)L-7=UeM4ifGxd_SxVZR6u$lW<=!j+DDUsx_*9
+zo$Xk-Tu9n-<K%1Lw${%KPGgO%ICCZ5n987=<%VbLVHvYB4(#w5Z;=a#NZEe=8Y{K2
+zxi#&)5#FBj{PX8xtIr)6q%6VVNMk+7QM7wS1l6bP{0PIKNe;GHb_UzrMlMBu3Mz)D
+z=_S9I0pb{_hQV<^GuZdU>gYT=Z;l&YN{2`PmRn_mk2+F~xbS4->Lyw;s3ovwK+9~x
+zDm{@%7TKGB0u7t7akjhpa6*Wy3;z5enT~klNf}iypxVj0Gfmw&*V{A-m-VarOvA7J
+z8(#<V$Lxq_;*PCnku_3117CMD5cf2tj2q^nlzxA5Jms2O_2Ls5hce`CLQBAI(8}i3
+zzTSL8!A_fdkpBk;$9Bc-=c3N^dnJf%VQA4-%BUc2u(0f!Zi@#Uylj5!d50!4D_n(i
+z^O?F_i-81b=*%4(N*JVL^nSUGyAI7tcSobL)tH<m8|JcQOSiX@s$tAP6pMoL$3+^%
+zA&mNP{ZMAoF#64pJFQH3nDS<m&O}%;e%#}k6+#{7RgC+|Gx^CH)Jx~yiK9Yzk1)*{
+zR$XqcQ<bqLzSkn{y&5)Ty7YrxE?<DqzbGOUiA|oIZX6=f;@Q-QY{bA-3fV>h%H<<C
+zRo8`AxcQ~v8?J(F@tYtCmT#3!V28_&ndoUw6=d=a2efS9Od4RkAa$%p7?G-iqvn|Y
+zjF;Ckoob1iA7{Q03IaU~_6?3{x%U&0E5m~iNF(@{Iz<kVI%V#I5Z-D;+K<_Mv`q3f
+z)jv_2U48KR^KPx>7mdRh*gX<uD`4V>+I4fc@1IEm34N%Nuns!)$+0%yhfR~v1v=dP
+z$+UA<Q$e~1q_F@fb?Ka_)GfcaVYzYVOhc=uyUiiZnI;<11qxGEb~%4VbQ2J`&PD*N
+z_2`RFi%X6dMT;Y<m{lhS@Tz^VKItmg+O{MNn;|73LC(wvSj(L#CISS)inU%4C0j=A
+z#=r~wPYc~sur0!`A-Q}n%`a%-E^}eru%J2*1R;@ZMuDND61&pRm<#NT9p7p9qEz<O
+zY4%@;kLm~g!4NslcSR0&<b<D2yyHK9$yabt6x~a@A+i2to07Wh2}+q3wU=nTrr9W}
+zIYzA9va8);$q2|92pRx?ysKWR0)0xL?08eE#~CS_eSQ!ZP1V+#Z18q2`<<_zyA8LU
+zv7ZA>SWLvTq?dX>63|wz*PFakSwUbq<@pGBdOvtU0#hj_d3GTDJO;yRu{-heNwPQ^
+zDKqLXfR!MaD3Dx=ysS`?$|cuwrom~W&<()*?QuA;&(u07CCSYnl2lfOm+V%|k9rQ;
+z7SsILv{O|<W63<_me!F_TE{vhCgORPgmJU>o?6e&#vv_{tB1(e5RIZg>(m_Bfg`+7
+zke_P_+W;#E<{!eGdT5();XniOf-n=6_ll5=*JW>oV5c8<mklMCUY|(4bO~baaSY9*
+zm>Qz4K+S{6D0j>9PT$Vvt4UL==s$1=Yfr4RtyeqIfPdC=&+y_(W!2sF1U~0;qn;J@
+zMLHKr<WJ*rq-~j3&#4cIk<gjH6wwY#dF->Gn-E#);ZME%0%UdZhh=LUFvBU|^UdfM
+zhn4_thnDE;cmU-%bl$lh>2cg_!5OYfZswN^yzna`m;ulpZ@6P^UbZd+p_NBBG2N@C
+z41wDVg#+F&Oq4$Vq(4mrW!C=6mn=+w?^4v5sqf#ISE0)0iGY7?N-QMtVUE#&e`<-e
+zRN&M6%9mPB4!n@9OGg;x(MSF@nez04DHOW__Pv^|<12GR74y`<^tBXWcHh!rqf4^k
+zTYQS56a+;_bJ318LJY9+=BH;!irXc#bo}XB-8rpVsh$istKjDg1_^7(Id?ff>Gv&0
+zEWt&!@F-0Gx(IZ|zQ<9Qj!>DKVIuTy$_FVOcC}*}YvSI-_8r?4PZDSeNWshcvgTE6
+zJZsIDv1%^ZxK-SFMr_P_xkko%B5^22Gns++9dST<4fQC8R$Q$6b@SZ2Y99vfBepRW
+z<gTF(l8P<~dpr7*BN;rkN|0B7%<6!b#%48*j$W+MdYWli%`p*?sWrTO5moWoLk-EH
+z#X!=vNX)(1@s?T-;O-{Pe)TTHjXQa&3wC;#CL*3LkD)91fJOv=fh$1<ypX9&MfBI%
+zR#9m$5xnCw7h1=gQSE~iG53_IbIkMfk*NxQ5aWk0v%^GBlGTo-tciO)XG)okB#-&U
+z2*F8Vsz^gMF0zRE*I85>&W;yGS#NaXd42#C_y89&*2K`idB5Uba$$DT#v!cX-wTvq
+zm?Ad|WOX2nau32ibbF5Ar!VBTw1uq7$ku9d_}_YAb!sfitz%VsfK?t9FYH>Jg5Bci
+zQ-PaSAGQLF#lS)(4e^PxVP2a&5WfW^zisYjM{DxTZ;vgQngyi{PaCm%wfg#Vh!BTq
+z0I8vXM{8sTZ*Yn08!-V5oRQC|uK<iq;I<CL+*MjJS*&^CF`J1fE5Ezt&^hb(nZCNr
+z2J6CkE>}Q&1hcmh^pQutZHhdQ<Q&v5mICyI8PAERZjz2u#T<QeR)<Sn_bHr4DQQu5
+zOmY0cU5MgOCk#%W=NP>aIJ(QLZ14o9%`8&(#i9{V0xu-iiJ>JV_W6}HvVHdI<ln$j
+z?}*=#*F3M1k;pZ+0mf?*nJBUSyt)_GC-~V1(m<Gi;h)p;0E`Zz?^_c?MuOJ4Q67t<
+zn66y&<b>KjAuWaaXpeQuJnYlsZ&!IBG=<mCGF%%5xc(KK1PcA9B;W@NgVH+g&b1>c
+zC(z3UOMZ_tfwUO{`H(gQQxwx;>m*Qr-L0G6(69%tSC60rx)<P|kN$jCs8LFe(EeBi
+zjLw?0_toyyhaRb2Et(hvEE6nGKr4T&s}B;ODn+;@{V`G^{b4}TF>T8ZS=g>pyxlE>
+zqG}!!6%9uW0e+S}l?;^2T+UIBjKXyAKD9oQx%M8aWzJO$xT+8vT<+qHdL?S~=ncoO
+zpFkKEo*u-KOq6;u*+JKlST73U=?H)g^K?a!aZ=KHMqE0RX!Hk@!WV}<0F)p%fHFj>
+z{y%*EziAK!pagxwW$vk1L?fmI$>3c6H;NPggb)`om>`yaR_mh!>$k6L1QgH0F@TGy
+z#Gt2_B@!YVN;CtqTbxSsc6fTo;Y-LF$4LC=FdX1w3N!d=TJu^xNkQ~~O9D2ipFGVi
+zuWsmY>ZnwRWvNC>EdeIbe=!Xq0O9S}#os>z?bVz{LVZ*)MA*SC162fHX0nP9&N?YH
+z{V8UCww4ZruJijU=CeUrO*ORl5>7abTt$`Xw;OoqA@grf3_vX;mnbk(M?F*Y8-*=`
+z>ZNcE7`2iOOrbmeA;zTzUoUgcK;oQRck|6ppnn$Id4z^72<}e$0xbXXsZ?VVT9%iw
+zV^C(vAW-*tt>6LOR+fKT1zj1rrm6!IOdYR4EAy5$LKsHIllpHdBkz=TVCi~;f7@bX
+z{NzJ^jlB7_|K;ZppdXhR1+Aoqk8>er&Zk{GdZK=C(BNgUp*vhcv)B^5sobp^|Ly`k
+z^J*{Ae|ORAyyMeJsZE>@`lFQx)W`yqNmjdmw@h2~5yf3w9DMKN_9gj*>m3*J>zXEm
+zJu+}U4dIe7$X`VA!o#Re^Q~?<sThCRAwBv}1wy*5nm1>A{>XUYGjwsIa@jA?P$@cM
+z7a>w?FUl~l5#q-JJG}?j00ZqAXSSXJ9fOLWq`C_0#L$WR)le}jZ-n0&I_2x2{XHT&
+z?iR3qB8y9KvlQs{LTwCSJgf=CusZ%0lC_gvX`&1pwy92bzaOwduOf$+(>jon8kUp6
+z{zUw$>PD+s44nk`C;Kb`cEaC%{-||Z(Fe+0^UN9w|NM4WQP0`!Y_X%bxcGs`W^CMD
+zEADS>lQVkyj_xr7l=8$%LUP#z{KgHl1tf1C|8=PpOaKIs$igVJ^^u$g62t5lAgdfs
+z1BrCcc=Qq#w;?-*PhhAl&y(+-AcLj3L9q)bU8L6ls11DitaqEEpbYcC?yb8O@<<XE
+zdkync=Y^#UtH8e^*GVzRV)b>I)>=<mUxQjd#sYRm$}#uF+ofTDCeo^R;uJEA#!!?d
+zWMq&~1MFAjvTJgCA=ogsYK_772;6t>PJ%22uR2+RMeLJ@?h(mCz0k}MvUtQN=|n*K
+z5jE1wl8MG^4V!0JM|x(N1a>-(QFWB?C$F8`kuPbzzD)^!T}=)jUmtrIxHsnrwUhN*
+z7vy?6A^VY-_A3K%!Z?NOzG%SWQ3|6ER`>pxjPuhTjbaW<c<rSM<dM%Tok*9_ni#4Z
+z#6{yRUXQ+!r^<$>$u;wertp4&jFe|^Sed1VBuM0|%wHivD}AK$J5pB;;SRvz3wz<+
+z_fh5m#x|9^fxk`C;sr1vBGF>7{#um^q<xZ=1gcbzFrWic!sZz2QW0@hIBYpH0C$|S
+z`bry)<;kkZ&mr%M*|pGO9mcATcA|tSByl)WxLHvwr!Scuv)^SQK8=F6{vhBXsd=v^
+z^#Cj8ap>VB2ciV<kSnuKp>CKa>JVLoGu=FCoKRZ)roT8mHv~%$SgH2TSc610;_ZPR
+zV7!cdxrK0<b7~uXBl)C;i>C`(cB=%gqcu^7<dwXo1M1*3f%V0?R+}(w$90QK0Izlw
+z8%#41A4^D{#kVUkgdOGgsp&wV6pw-09~RVq?5V<YoIiom8oiI>`Sp(=4IHTKt^L&w
+zKrxJ}$MKCWO+OVg?q!25%mt4+7>WWs`S^_KNL`a^;pG@m%K9bV3(k-#d>N`GDz~DW
+zB+`_iHkBNUBKyfZIpU1B;6qVteEdJ@tPP^$KXkT{vlYCk2GPY@Q)JNVIZ>~Bk&|U*
+z)p@*4YR}<1i}_Ak!_X`<VKw#%>hs)r4Q$#^1>2yE{;98IgS^=Pa)o*u`I8rKQ8^X<
+zzHPR>jj^}EwubUpMZ})fF7}wE=hQG~M#?b1if-!7`XTiXtIDRwht3_q5r|E!)Iv7Z
+zGBY_o%2ODSe&gS$Z#0iHSNy)|*(F6+%|3XxQA$fC&*!AVTJbDHLZSLQGs=2$ev{uc
+z$h!Sz?2qky^+=cSt}xpfhp7^G%+h1Qu>;0RRq$NaIfNZWWzHzSrkBelYp|SPg%*{>
+zE=6vAexe<q#7h_L#1r^!_s|H}A`!-j=Cr0~vP5aZ-Ax-Gyq!sHs!th<f_^e+!}`t?
+zTte%1XKQk<-L&`>w3U4a%_xUKcP$MiRYMjCucheYSd}Kq4;6{-*@OCU$1(glS<!PX
+zZj7EA{sRA<4cDWJixP5D%W9=sevSCy<b~A!x+Rhlg<v0z!v7J^T3Ufo(i#dU!`#TW
+zOdR-}m^yu?^)9j$UmCXIpM=bq|3<pTBE4u7uSUO~Z{dOmz^*3~;tSbU4nKSf{`aR&
+zL2Gy$Row|O_0B{XiX47Jp_P7#SCm4l12U+oElHnRMfH)&-Z@;D<<GT+#-Hj<2KQ4j
+zqf!RzGcw3FB|4G-oFv$ea5IocdS&I&DsO!&I+9Con9+v7s%iQA;M7Vor~R;M-1j@@
+z7=$QLqBX{lP0A9f%4s%XHy@rv*nX87$HoI2E}xN}+$M)sdT18O{?`u8OnAefY~lnc
+z{v_DfWV^ufF~*K??xlG#+`Ma56h5`TE|~Bs`4TEDrj_J)Un$p9x>0Ql=cYG!bXV!6
+zvF9U#-f<JjUMCf5oh_%Els&bn3h8sf+<gbFTM^Io+TU<;&{hvw|8u(KxlvASQV92%
+zD}t4~-~MH?@N3LmX_Hb}d<wOoA594(_JBrT>6M9+UTnd`UjgjR?gjr@4T096e5Y>&
+zuUvcU#bv7M9PMAb(mbE-rszFnFBklgmivld8F@FFygE>JN+m!-cY@4?@%~<Kwpm;=
+z?%xt?3}Xxa_3jYpj~;c{@=bO3>W|(WZ@Yv1A*Xhz$V?>PIoxQm(g9mV{cXv&0QPwS
+z9=+z_ZIJ!5bhjI*rJkSmytLz5$!u?#`1dYHBt;YMP_^;jJ5Beb&^i&mqERJoDJkKw
+zvZQ}pmI3_awMChEx<i&MvNHHY%bp;mInU(ynB6PF=v`uZCl9+nTVsCF`0KU~(H3fN
+zDaI8!PYT18f*={mEyzIxV(K9d?bl{6{ptw6<tF?lk~D7{ECbscJ@#<`D5WY2^*So8
+zn4~5?^WdetbsIIkI_*#heM@UPZQNRxyv(TvF@nI$GJi3f<Bku_d&*)tQON{#Bts13
+z&CAK)O~U$wPqM*fnf`dr^zdsI?`)6sxIU|#j(RTtqPqAs&cv@`u>|&(j_#d=35yZ#
+zg`zQsqhc>wb12UkU)iL}(}KfTQGeO}=@@6b#8l><(T!hfN=xxEj;e$BpIgP@KCiQy
+zvci~zFiqJGeCW)dQWJW`_iov1ELDz#4(ZkE(ElMk@$D0lBIMg6jR%ZTCtE^?&4NjH
+zYoS3Ic|6o%p7`5?3KNbgD9KXg*{i}2H)(AJKLqIN(20WJ^|*p@yQqQZvBE^M_yH~{
+z-`kzW9%O(9U#H1J1`1p|h-}*_Q=$;V)oBRNl0xd_Dn8r<gi>RQ4$=2dZLJPkUk7m)
+z`E*$1o=qwj3=WvFO6lje5oU?$e0NuaA7U?RAb;>Jrb*8@t0B3D-$kn-k3ff<{8KDl
+zthMMXQw=gH9KW<CRs;t{Mjd~pYq19S&L<&e0?hDZi`aD|lNx;8?yV?#0P*6z(TDje
+z_3S4hR(Woo5Cj_krCz1Zo*+ZA8Cx}o;U8UIy}5(wSO4>kiFqoVYi_8Yc8Q?OUp$gN
+z%+EYJJ_Z*(71Z2mHbwwQNFrEJ@6X=K)ttZzm3d*3dZQ9-Ug|iQ<b+&Xb}@fH;rx`-
+z3GczSjayHn+fp{G{tM%a#wLQZ2AG{SY-kFZc&H&CZ9o(a1<$F)Scds*W=U<~-SYGq
+zg$VXZ57!Wk0$-t1RfwzUQK7~KCHXX&H8FHrCuAiM$qEiX`JgI3%PqCEHnLi=ZzuWT
+zR`fsAIHMZ^tFKEZn|{;{*MVg&Bq8STkCkYUx;LNMb4T3{h@V&LAQc+v*cw=RCN<KI
+z4Qopf@v(@2XmbFgAMbl#wod;kos0s$15iJxs6=&~f{E(6L#7!-A^PLzbR`NZY#pS5
+zw~-GaiQO|;h~j^F(YZ_{a6+^<UyP)17~Db|@@NPn0D7{0nrVppuf|Tvjs){*2tmn@
+zX->$OGoEJnaKJMcCLDhd!zssprYyX}Oxv|<y|3w8jTusE>d7OG1Xxb`&#n&0$-4W+
+zPX-U?Qda8Y=M1)Gl9KaQbW<zN1dd1lk@2|{?cfTC&I2&Ih>CV^C*sooh+0$6-zB0$
+zeMZ2w1As91OLRZsX(p@d$iEfyQ}aumI0U~K29Ee0@msl2B^B)Oan9W?3||m~>ts+5
+zw|17RXOVNNQ)?!e-7>CcPKA~9>3AQpoeZJe9EqMI{GSxn%X5Io1Ng=qn^gc_UW*bG
+zsN*t>caFWIBDVqRvzn|p);?8np*Ab{;eEAE>zT_4OaTqJGtnT6q5#rM3W4oo)v16L
+z+qHr=jxq4V!$(PSz6c>6y&tc5ZfeOoOg+v`B-F`?k{UwxO+Ol9GWS&As1QLf@XCn>
+zViB+oqF$%-PIX<rB2pk_iV9rr;)h(yxmD9Ce3RC>@T0b2loKBgUJ~6$F<D7{OQuyy
+zJT1svm@iw>c-Lb-2D~N`;2!O0jrb8fp<gamR`QG(bkaV58ln-VGMDs$YD8;&D7~##
+ziw^Jc3<KWNzWPiC2M&a-p%FhIe0r^-94+b2=x@@lpM=ha0kE|}#!!u3*1kS-MKHi5
+zX;>4&-A)=vHr2<v{i|KNQc;N2^5`b7&(+fvM<yw{uX<|xT`-xFM#tu}cW3;9w`s4g
+zufPX%8evn4$ZEL~PJ5;!3WDo20l_exDUDFCPfk%4I%x6l_W7e?blmGI0;E<?`AOmF
+z3AmJj1h^Vu8W{+ksj0s0i)XiYfPgfGibzs;`gIzC1(^Vmu5?bMU`TxAu0~kwaUcL@
+zH726UrK1y{fY1o-Q+fa33BaI?4?P+rWc)=yZ;qGGrZ!Ja#}*+-FSAe2632LsuMnum
+zRG`oId!m9)9hR*nz5a}6m=jn!xVNxv#E#H}h;VC!X^hr_WFn(A!p1Xp;t7f2_`|M{
+zbjRQRJ@wbLs1{JGcyBjfNRMM(N4pQ|1(<+@K;VaF+iTN%F`#J54&(VvT7?2LIw!Cj
+zPhtJEk44{Bs9FkzGa-3+%X~qo3i%50@cJF9Q6q0F6fK3+PCo;mNP<y}WN<=y4#s}y
+z{=`Bx5eoyEs6YWTA6-mq$u@C@--H3#Koo*)cLY);H5u%8H~$`+f-?3H)-X1-w-@D3
+z$dBog?iDH;feF9D!%nJB!v(yDRS)_a`n}`aHz0V70{K$6s+LGa>>n*ukGuWA#5o`z
+zPb2x5xs|k?x1)+AiSy3F1&E@ty`~-@hf@!yCXl)zhQS9kMH`>|zdR;>;8Gv1Z1A)$
+z#(?8R^>$ZEqWttBwYy2XZ@-f@f&eB2dpsRB8-6nv3c&*wx+{2+WEOOkpgP8)t;QhF
+zyT`DLTVR|`67Cn^BB6?}j$if805*)0dX`&&jZ#;T>LYa@^*|;fZg;G1pR3iT3<I7s
+z=p=EwJze&I-jfOtB)t?#!v!pYPkO|*@<GlYSb_@^aL0k7=(E1x^~nbC;rzpe2EwkE
+z7;w{}U5VG6MLT(jl09HrauIGFZiw6GGl}b0pjp-4l06Lgweszu<)8ClNOy}?!8Rc)
+zQBD_c$f+^>+1tN7)jb)uLg$FdQj?3FzfZT=ebLf!&(zs>QU!^034bjKRNg8v1xM}G
+z(#^Sq%GWzG7>*r;UOqiuL~UpydlR~=dlZHAAblV9x><t3qp|z2HKnLcwjFi2j@jn%
+zFeRvtlzsEV^#>gL3KVX<14c6lV1i$Byh}+}#(VRMyu{=oc6i7Kt{dfFvan$W(YvIK
+z*@97z=x}`}=t~AD1REal7nt>4E2nL%!3L0rR*w)2_~c~y6<Iyqrs8y><Je`^lt(;b
+zPap7}&|*Xy?ojYZ$Vt@P3@IK03H(-_Cl)Gp{?CAZRce&T_S$BinF@aeK>3&dh)isl
+z93Hy^OH=9+OGFI$DIF@}al(?(DFX?f8)qO`5HJD^b~>;ChQJX^L_O%=lTC3*39dE>
+z+yW5W0&M4vdLse(I1nX`OLr#Jh0Ogf0G7K$e?3wO`jkvb5c+k5ERa(0KkqUr(PhuM
+zU<BWR%smxT!SHN*2BrAREF#-^*WP_C$@Ge0)ccj)e_#H8z6|z%jla0l8qrPv#x4+B
+zC)p(YE`?*x`S_|1Ly1gn!L&D9y@r;SR`i#7ImtS)EQ1fx*N}N!$C)vcd-*sOw2MHY
+zO_u|_7El>i=<pg|{V{-DD=Woe&@CPzpEN5L&T0}b0T>tDbW9S128rxkoDo6Uw^ylj
+z7brzyJ(Q3M(^_<yMujYJB3N59PT%PQ48i5$0Wi<peOj`uSB5B&S`(FsKX)Duij~sJ
+z3U+1J{JJDOtdv#bS(MSM>X_U0_2|ufc#}~U$Me%_Ha!=L#lcpw#Ooh`HnIiY+UK8#
+z0UKDDP;AKED0i=$Z7-UI3smxc4Kw&fxjpey6Y=OZw>CcxL$k=ojIcLQiDe=LcEen%
+zV0JSKLe@8zOa6d7VN@z9I5bO7Ty}4erhQ0U^0s&bm35!JRS`_8Cz^|SVwmZ!oz-4T
+z#6{j6p)r=bKeSW`R{`P7VkXzB-9rk55T^>-N=&`H!Jb#TcF1>{OT}Y$a2$Jy4ufMn
+zTbAn;MTNUY&s83l!SBYQjrgJLH{EHnRY6<2^MbCe%8L;dheHO$Z&$v}4eT{ZmgW&}
+zj%b2yVfw*Qeq=iz!sc<#t<3UqBjke~_h=QHC{ILd6{O_VKMobWuXK`g`7ypyo(u$>
+zY!X0aMUmtk-ZZbj-r9xkv0O1-O&{14D|a$UVU}UHW@thJ7|4cIRJf{GWWeNZg|8Gy
+zY~J)`x)sZJ{oYx>W`#FMqs@IN;*_cmYb_kyn3#Y-^9(u5PhjkSfSO4-vt<|x)&1J&
+zC@B={8zQ6F?fj>B5=ginQc~|vg8c!2WFg7DS`j&!?x&Eyz;UI1T-?MKe3w{lfn#p2
+zT+L<9UPq`xyqW0?D8p32cg~Zk#r#COpL2;`j?u4!Y9kM&RjqpXWDw;bN3z*(T*4}4
+zFGYK=mP*+!Qp13=!$Gpy&tl7$WObq?<|=+<c@u>YEi$NFqT3GKW%?9vZ$V#Aa}+!f
+z!HR|AjZE*D=8>*^cux&%dqP>a9JBU(()DXiLfo%pZC6P9UtdH<j7?h=HeMH0^TUV5
+z*h6de{W!wOJ=<v(9KK~Xdu?<yQoFW+f^lTz5|i9k9S)wMm21q7CLD}0rIBSKWd<q7
+z4{N;*6ks>uh%O8xnnH$P%9GbjiA#bYq2&HnrA`_y_4aJlv=Ldg&Y>%JS=przv5e1q
+za@h`e#<Mjj3;I*AGu!kT&P>boHOx^9m+wEiv$i2}8Ovt_Y82$5rmnc*B3!wEHhF(!
+z6vq9@u2(V=&!GGj={kvRrgGN>o+kX#dstz&*cRXAL48>gbLE3H@U2+SVu?)^MM+2&
+zbC3EN_wXNt*xn**;c?48$hXubXROW@2UNwz9=<TAXb=hW+!kwSd1NX<Oc%guqa~d#
+zzWR0TGqE(8+iob1{|VQ#{Zj;C>m#fXzayE^WXX`G4S`uiK<m)KU75#=)wjaF)l1P9
+zrBe64m)_M1Uw-Lv5682iBI^n6lk4J~w7NU)^k?q6cSIsGQHtInH%=&1{qJ8pq~ml#
+zfUn=!;miwqZUn3AT2VB%O8xc-@Z{D$+F=WhKL`_$o_Ki9bXL3^zjtVun9-jOeI~E?
+z*XotTF92tzATPPHOu+As*J}FhpEAEVj9T*4E|2xMH8)36&vl>G164?5cghgw!sDOr
+zjdWARz0nY4mYyGC2ICqZwK2~nLHFdVyoFP-#J1u-i)=jnAl#|~y1cuxBV6GZ_D=@^
+z40PbU#_nqB${qQLIYf#!fyfIjj0lWyf2y{MS0|*y4ACo<zTW$@>Sc&!#`6A{C_RHq
+zg3;hB|H)Z_FXp3(CM#g2zpZ+#>m+m&70u4V9M2t?)cKNh0WLtSSpy$dxHJ!pZ+l^w
+z#_gl6grNmZ_~JdM*`wl7cjYZL$GYH@8_gN1XL04g#=GcdKgFXI@{4aXMCW$m!>cZI
+zu*3h_cBfzX=5)&X0UyvN=P&EL%jvf+1c2+&mWN|C^?%DZ{*}zQPGtL7;o0XBSHNIV
+zg`kW0sIw2~hD(c2;OTZsNx*2mNo-7PnS!T}hD~K^>mohlqyV?2<EA7f;WDhGxr}c{
+z4=S65tIMh+IGPpwx7ehlW!x}uC|s8T=$>?|5zIBtx>k(gTd6p$5l=)-Gk|zs@qn*u
+z;%_lK*{Uonl;IoJWQ*K7UsLgf!xh%Y-$uX0N&9PWv84;anY4ee4G(ayu0WVEGQN?S
+zS78cNc!8Vz6|(m>#CNwQ-z3HjIR4XiYr)r=eKT)fe;*n5B)AUvcA2;|7Ep($N)N}S
+zujA*#fm?7_1#xq@yvIl5PkoSaQP{kX_CO5azTkq|hmGdZ=Wt3j%8q3;2hHd+Y}zOz
+z-@P|dM*d1~BQDUE{+7~JZrx32>D|9O;+ZaS?!nQc{{sD5WjcaIZ@NxJFbHo7J;58v
+zhY95gQa=IBuI)8hczZl=ZN?J*Lh=`53m4PQBo_AGN9k6MroCiEax^TkW1aWIeuXUj
+zQj}?7_1Gzj=iz4#QSX@#8OZ+Ta<{17f>q7DQN@BPyp%)D2^bW0m2LHE59KO3!`fE_
+z*5{1#64E8ARH{S!9`Ts3*X5Jdv`?D$&Dc@{Qdi#;ovP&Z5)x{qgYk!LLhxF@Ip2u1
+zMEZdTw&7!IWl*PkMokK0^Pqg<SQALgipBxNyC72*)N~$TQzC=*eoU5N_|(61lgn8C
+zQ8ftsm5>YyGW&}Os7Gx*)Pn5;_KuE`(I{HlXy{ag*Ss!-UaYp^UC$jE(1fdN&a^Cs
+zSN=DIS_f7?zf`mo2Dw@0{G>o=-yt?JWHFegyjiN=f0EFtAi_4&#OtL&4mbO|J-BN2
+z8{f#bWQ=%JGYRqOUgh!qegy_R(dL7BoW6CHtcV2NBuJkU79jBp(Dr~j>45Wu)7I%M
+zN4S0<We9HE46O(loFuK6e?ww)xh$3%?LQAg^e%BKAfoh}@3)r>+Ui6MjKthu<hO=5
+zIw$Qd6>`bvkk}67goFaW?Kxel+p%W5VqtE-bTe+M@a7P=>GJe{NhbSN5kfClkfpVV
+z67{lFhty|Hwy-U_FW~zJN6$sj-b?CtG0aH1)AoW&o5f0`>U(@b|Aed)+5XKT-uy<<
+zHFJGiBV%x_fE}E6-R-%BS5=0Pt#&S53rVgT;C=hT<+=ZM^<A9HRxhvja}f%ojy6`z
+z1JYl_&eu^s#Ok{hEbuQ+tMRMG=JYS}NP2@Me&N_ZUP=!ycX|F&kY!bcTphS<de7h(
+z_MeS>yzyLIPhU$z@bWe$ySq5<kpcHGjD}2se?}Tc4jU4)n7`B0fcoDxPQxT#*W%1N
+ztXU9FSdhLIIai8t2&z?EU=%TPRh1@fV3|Otjd8T5$NCtZ1h6PelIxavKQ@#{+6$4u
+z0kl1#4yN8qtU(>lmQDZgI16(C1<5%H+HfA}^)7opQcwUpCgbFUJl0#VX5DSYRoM6}
+zftotaSWW?dpyD7s0YcKEoYK>Z^ArIkLs14n(CKd;F}jhjnwSbcqv;3ljczV2%!j!q
+zbA?b&a8)4j_V@yH?_u3U0_dTG#36e#!|Qa~d_dKz5^}<ImwHU|J08*RHEQr;85zN3
+z*mYnc7Gnh3j>*Gmr43zNFaOLq-!LU+x37%k=w$2Bma6M+=_52;8#SF-WCi#sKZ7-0
+zI$kyJ$Vim64l04R0pfz%n2`IFUzwmQ%#zz$Gy8XM2DQBE+*#_i9Me;EqZ~i|ce>TW
+zH1KFCt(9+2zw*1f#0o#G6#+2fh(Qb^-f#TdIp`>LdE+>O3tS|f^!Q78iF7IB*n*||
+zV)tO4qlN%N?PVL67n61R<e>G|cj^gtr*<Py12lmG^-c@qa%bYsn>$>7Pi`Vzd~4Fp
+zwl2=Gy1+1rAoz48KfK8%|Ko&VN{?gFd={dq<(hVp%%2;^t*is<M()rYlZDH`H>>I4
+zv{$4AUyK2Z(dGccqAOB@j$K%T5-+S<0@1h=;U!<{_;Vo+u?xX?${$Fn7IGC&V0%e+
+zM$He}mRAz?41V0e*{f-o_%_a-^F240E45xBFVWcNHNeinG>9&;%e|@5Aet-f>J%97
+zPonV?_YcI<=EhqIS!rDm^XZjaGexUGfZql>{r5JM>eZuiXGdni3e3CNEI@hS3w$h2
+zRTHZ-;xl^Lmu1!PyXY)Ig|8!yo1<N0k`fXmO)t^CcE-jkN)0?XdK8+K&`s?fnoiDl
+zKez6`0Q9C+<<@IKq`F&B`~X3<Gh|q#f`8IbtwaBT$g}elKFk@eia2H7AKo0Oc>+4a
+zkf2&x+Gr`u8&;-J_TlVQ{Gdb)&l^{v2q9qn)s{Z1xw&&_w$kLN`!+nsCpu!?oO%FP
+zVS4taA|_S=XwS@BvJ=PJ<-rkbT#4}Zr#l?~O=a34vMRK~Vw+_4TV`uDnCGD#5PxNN
+zSP9TeAVstAei&y;bY^M20ythtNMwOx4W#ABPL=2~Uo-cODJ*hT9eRZlwoJNCi4JuQ
+zs+i^^Scr>~zWQNZD1c}nwMEHsWbjsUMk{>rVv?hOY`<k1HX7PR1xYc~GOneRXxyld
+z`Z*cXkoWdxyT8aporehKJD`#O6nE;E&?GrWcO-i6$u|xbQ>*B}FXviNz=G%&k(r9a
+zhG9!vT{P^TMPvILRcyi+V+Kp20Epu5S|`kfb}(Wz0&lMFjqefp?#xlWnV*QGAY0@G
+zo1O_9ib*dzmt5z|GRCtOUzhJ>{echB{lMp<(3`=hpnDcXqD|*9E!e)S5>VDn#i7-M
+z2>F3+YHL&5_+p*pxsx6%MyplJj~v>ekCS#XkVvoc0=qh97$tVP`n6z!?*g7}b`3$$
+z-T7(svb(k<*8OGUlU?5zOIv(QZ!royFiDBG*~HICKbnH%W{%XM@4HiC7_AY&BG!F%
+zSbn}$NYZNMVV~{E0&i=Jhf4Mk#+%5m0C~!%$Xf1*5i%R!q-Q5o8NcZ`7gJNIZWvxI
+z97l?ZR&c876EyG8W?aN)mvdAI{QScPiw;~>kMY}K*edkJ+e=k~&9z;?8J(D=G&(Xp
+z;XOKt*NEK8CF{>VYN2F7^a@nGCdulse8Q?*Swh-!Z%^w8plKmQ)99rH>w>VmGs;b_
+z=N|VJbJ+LZ%c1l%bv*?-szgEbH(WAJ`FO|V&>IyrLjP@Dz#PGcOz|v}o8JiEhZ~`h
+zIFl4VZL(f~Q;cGn2JxRQJN%5HS-)Nman5JAOm8D5VNLaW&)eW0fWK3sW!<JW$~J0{
+zPMT=34tn#bT%+M`40yGv!&G$1(GYpH$k!aIBTmeqUpY1F7KVb3Z6v4F#EKA9hvQ6u
+zH{^P;<^ccnmKV?lU}yH}ekpL;ItlN)=i;AHgz$@bDOj9Wr3<RD!lzV*sMhn_;&O$Z
+z*x?qs25wazUrfa&9uGtbebES{Zgt*v4IalYLCp-5-DW<FPHlh`Az5@!q3cJr*U=fj
+z9JC&=Vi4?+@*&IqUkoIOWfg+E6_E+nnI#C?*6iH~s34AgCM-UulFyvLwJBsKq3GL5
+zz?CMXV%5eFg4s?V0xK>b=&k*x-SW4o4ef;yPJ)Dl;y?%^N0|OibjC>?p=>%)FV2U|
+z<G`e&&vr=$jPSo%acv}{yk4HX3Q{a1-n0rIImGkVjbSSK6UJu1i15_`VNNm1g+}Lw
+z$~vz&3Q-O1CXzp4U^$bV*G_vt>*o$?AbU(w(~s`b+DqLYGCSyI6l(5h?Qgbj5PU(K
+z*|3!*SQ~rA_qIGQXn>wn23}|WRBPIoWWWl$MC=H+2BeepQ<;u1$y|9ltjVB&=Ztzk
+z)HVvi9mMxm?qe1+bFjCex%X!#DIu}l!~W*XhVRO+&=CQRv!oQ+21y7*iK7tvkXhqD
+zjUdh2mpJ;W`z)U4{MWz6n4cfanoyF{1@xtgB|a!_FzIS+QVFuWIf_e@8I8%-I3%{t
+zTRqe@EX6;ePk>2k2Ma8@4t&<H#1dJNm_$B1Xl$KGqrabANay9?o6&aW-^`%QBk5IR
+z%qB7QZ8Q^Ytw0p$n%K0(AjYBz5$<^SSdV-(uxvtY|86xj?F)|{&$_Xq`}HlM1T{~v
+zxjAeHt0t}yo|ZIIrBZg68+cuS#qJ&aa-mJhCCS*@JNGD!;b?)ci|fa-Ir_~u5!q|Y
+zi^s;_{UOO!BMgRLCzetJ!$#jOY7XH?QZ9r}p|$8e`4tZr@MTC6gOrhZ6(>rhl?6|)
+zmh%y0tQ+$img!InIa|WFCw~^q24c9KP*sN^KYn!n5T<*cUuSCDkrx{lH_i^Q&?84>
+zzMO5-tKD53p0d_n|0?jtg*9!4`=)ZK_v~fI#ppFf$1kB9F6LmH46CI>8nDg}vWXxK
+zYuz0}xiK=EU59JU;0kT@K!b4UDLOHp;Je`X5i%RIl%6)KOSCN!bNiXY3P~Iw__{|H
+zPVdT3WGhFfA3fP{%pR<z^(k{5uvNpIk(tBWb6gjra@4)VI3Gp{>&6ma=pwI#NCkcM
+zKe`y%mhSW0`k-JYYPP)jH3;^>y`s#y>c=}n_aFRN<jZ?zFLY5OhPyg;J<lx=0c^xU
+zh@w!A8E0qGht*MDUinzY5Fn#sy^#k4gP%{0Qojn70mUgXMt&ND?2efqU(PJfZb;>K
+za{J=??dujz0(;z(2~)2_4&xF1tFHD;8FkE%zC5ob>A3~BL9=R@1wk-Mr^s9*A$NfO
+zA;3dm4NiAo=4>HnkFbn3`?^rAk@PmcScK8O2V=aToILDcQ*!c;vYxpIVcjg)2+16|
+z)1ps@$`I$_SKh5_8!dA)A)kzIE_8OCiOH)io&hjkWQfyxyeB{-f4LFH6M(GYQ!`4J
+zB#fuw=?s%lgI|qj(Kn*=EQL##K63CbVN*uftHO(;c48@7&BP1bD>O<l?Yb7``4Ed-
+zM^8BRC2g$$yOV`TH<(4xx0R~jX8y0xR%-rCCM`21XdmJjGH@Vnym*_CI6nh^;9^@~
+z){nHHBcB?*)2{}2U|y(MPwc4f{ZS_2Tf-hfcQtdX?bQSd0OM6Bv5UIROY-mimzC#X
+zMEmGon`2t(X%qkl`iSj>gD46Y6`hxBnox{_{n5o2ij5L$2CFc{uugDt@Jk;L6(rjC
+ze6U@Rd<s(FVueJEc_&vkqLUeAYS6zHhghvBSu(SrieUFh|6nz7<e`RSj?VdT^&<ty
+z4@%R!(YmCaGUxDS{fw)i$Jys=#S61=-*xpcau-(z#J+ls-eh#zK%)`K*jb8gj3k>+
+zLk#N*@g`q`>OkipdBAY&4$Si(%CqIT5`2>xD*`l${Q&U$0@>|${4`&Lc$d@dNU>0c
+z;Fp1NP>g~Btj<)hHq+_cW=e}}F-xH!sw4!jxX!n>bMM<U#d!i1lHQ~}Wj}bJvj?ng
+zFc9gBU03F5&r~3jq6kr>;uLax!LR4s!2#nQOZb-s#r*#g0Tt$f|Mi(aUSur@N>N5C
+z{Jk?Ec;aLGhnzWs)3$IH@BbNKPGEcef6bu`s`g->BM?AaO}C+~P$^X$qU)L>3Ac_|
+zg{U`kXU_y+68{_E2lsR8aa^A-LbRax@hEkv*GYQW2V!?&$Nx%q&@E&uWagoPWd6@2
+z>A%otH90(<1d<7XlU0(#x7HiobQcaur={14pql86Mne|af%lZ_*UQBziypIy?;Swj
+z*=9?<6_UPB_}yVy6G1&9R)l2NS68W|{P@4!veDAg^6y+r2|2b=`1ts+wUmifb`vtX
+z+_#O@<4QH)-3P*N`#OxeUQ)|VhyXOvHO*(@!N#Aw=Y4P9*DE6N4`Fn&;V|sz)YMLT
+z+89KOlI}OdlI62z7S2oyQmC0f_0O+K`0G{kUO!M20KeaxYNn-F(6AES$~(n~Pi+c+
+z%;Ar}A0+%lv}{VZLgLu#A7}B8c|oney<u1NhPT2IhdJ*sW&naxISLwRqkqg$&$xto
+z8)anISE+n_g#H4uR?X$daa17t-H$-B6tF)AQ*>q7*Q8KscsTn^$#k?-62ij%Sp2C_
+zomjrZ`_<HfE)pZe0xL4%XZj^$3%l(4s^)bVu-VtA=Coz|sHYN4@W22X-~_h6sq4aQ
+z*3JC!1F(|Rl7LHShb?R?E>8iZYomk~Q7BZilFG6hvkt_wNG0@0mtMx*b(gbEmb9sB
+z6;Z5U-)6JfTBR<EC0bz$CS;45rQ7O}{K@>zR_Tx=6&t^Avz3H^{7e~$K46tCjtEuI
+z!U&bT-@VrxJBtO>f{Xzq&<tngxb-+Xes-yj6)sT;spCJY5}3~rB$k}gFizivmtJha
+z!Ya%_#%7FxXdakFaE^xyW`v!tsOZ+JrBMvwwLxKr)kjCx)zt(oqO<feKY>s-_V)@+
+z_nynFzbu{+(-jG)>|DF_bW~#KJSAP{-4sJ*K6uqtU=jg?FThZpT!2QYzRzr2Gl!k^
+z@{aVMpO<&VZ$dTLP@`}rEEs3Bl650O9FTsN8xQ?LOcyXLhJNsAKoNp;bjd&nuqc#e
+zi)nSvB%HfA%V7DGhDun7Cm;s>{scq{rp~EzQh?-FHA!=r!wLJ}5%m(Yr|QZs<^nX%
+z?YjW+oQRnjvH_y%G?eU&)p-H{+gW8>j%u)+ouW1lq3ceH>UaqzD5F{?d4dQS{>cV5
+zrUdFqNEow~Ie)k)A-QQvNWuH1N5UpmViK07Oy4?oLK1_`{8#DdW)TG6U>@OPQ7+TS
+zl$$aGjJHWXmt)_I=6V-k9Pn<%Q5B{U4Ik8q|Aj9mnw&cA1si`pN;L6_4xSyg4t^>b
+z2tcWN<v$T87>6hFYUznPg^w;od1i5T1bjq;D|M{t)Nt$=8DO?)?xgg;9I3(s*VJUc
+zG9{+N#{tXIxBXP)a-RjKeW?AIE6oDO{KfUfF(Zexmj#@TkfRol)nzw;;L7GjB}0n3
+z9k@%$L)CeY^AI6}gupVWN|+Ga3D@ZN!6I%Cz65MWEaIA&r8@uqF&tR6oNWs$D$dL2
+zq$jd_v~fWbnFSzH9tsxfNub7gFsniY0kA(*K(d}6&=%568?x&1=AcgBK0{Fltrbr(
+z78Xlw_2LDdU^l1BJH3jHAX??+sQFoiXmO$~^tCk9hqy>Jl0)Bsf2yQmP)|;R02VS$
+zfOnb@-2<F_c}^*l*Aw6utBou)0enJls@d4tU>Xqno7^m4AH#RKL&?KIEPx$MF*x=|
+z<A#^8;g!_Navex1=1_J^6ISDgE0=d%<Ty|DIU~>Dt!3XzZ;}d@B21r8lggS~ZB=*}
+zrBHaB9Is=c<%jt6u>@um2%5!ECL-$<$76ioGnVOt`mqhyz3<8Jw86ftN|I{30LC6L
+zUh<dIc@Lw>03;~56zvNy$bMzQG;!ef_$V1rO!8MDr+_7ynw+d)G#df)K}GdMY4Hbk
+zL%M)bXtZj)c*Vv+=IZBWCcqBsTgko*(|nSWehst;i`7H-&(OEgoVD}$Kzz~^aJ52<
+zF~-wjCMb<M-k0bTAbyW*u_4Rvc~KefJ^P@Dg-moD;%N5je9^4g4k9Dk<r&XaY9AMd
+z9Aal@fCe*J;FhMk0>)KGlukZy1x07E^9DbP4K!qu)5+pU<z#}=WSYP~NH*(sg1B+4
+zh?Wa6g}O`(x2ldOc5?=i*otzj>z|<2=6sV3QCpB$wl;D2mEBFFjmlrHl%}Sq+ON({
+zM+R?TTu>rY;)mK_+0|OOcE3MK3K>93iw?NI(8M&ER=B<=L!BG975Fs2Pa9KQX(>Q6
+zg6B;Q`C&cawcA&bH_8zc_DeeA?xcR63=`2IFL{YpA#Q9pK6s*m4(yf2@-s(PfyWDw
+z2Buk6C*XMQ{8~xz)p;wYGz7<P9Iu?8(e*O!E~7!;<;wg$jt*4E$R7PWmsFXiPv6N;
+z?Jad8*af+m;`mal^s)taS-{an;Qhu7NHB<7@iVAA7RtNMV5Yy&h|{%DWlBO97NX7}
+z<*n3%L$I|EpY$^9Rj#bYe)veZHSqT1q{1IlR@bgVap9=m{?LT0pblnlroWK;_LmX_
+z=Fk_bYVcc}6CIP(@=Yd*2YDQsY0%FlZ*IX0S&abpNllz>EOAT*&D<zcp6jX67>*X+
+z(<9+so^T11V9=MYClLhMnye8esf=33X7u7BBHxjaqmKx7L0u4#o0;7ol%iHLrobu1
+z_^xh|N}{HIx#z+S$atF}?)pr3S+fi=kBUiW%o&ThlqnMq*Ec07TP2ItFY5bXl(yy6
+z6q2m0W)r;D(C=y^(9}kzWuy)$i;ziX$MH4s6EOJQZN4mc`it#8ZHaQ-*ESp%mL6al
+z&f7fHi8jg_6s5VZOHHJD#|;qD*hNNj`3TUNTjIa0n@7LUBR`|BSh?XJW%B!KVGb#H
+zz9AS$1GbO)u+K9V{#|ADIvf-SvuTqBcQT=nB=Uv8hINu&Lr*F7{p4OiSTxUlA=5e$
+z)PqvK@OC2(5dpf?`K$$v(*WhQm)?+eVzeEU;8_zxH7Vt((f!mQJo=ueb8$dHIAsbZ
+zKd0mxrZsWzYOz(aTyLpNrxAp2vanzbwyk@zSE!@7G8bdu!3!hg+$AM}c*sg}{81v)
+zMaINtLtnyG{{coJsPO{@NL^6}*6rSdv=P$t&_RB{qm00<!)XC;r|k~;!2>Jh;2T1=
+zDE<NwJSC)C9PR*cG0q9Jt>|Cb?RYOl2lwU@xTer$jblem>eN2|{$Ci8O#10CiFgbH
+zZZggV;LNJd`fD}8U*MIZ4T*B(VEWh9<NrBCtR~(}-`i(l`O@akL8MEn&eX%`@Gu5f
+zbGK87a!e8ugICji22<L!$nX-KNyf1S8*2O21b_d<g7KeTrPzt5dbVuJ{_rIyDwsyl
+zHCBQFu`ca8DYVPHAN+2j%yDwQ2oX{H=b%TbL!1W)Gn&ssEVoSAKIc-m71Hz2LN1%%
+zr+Q8TD4oecacci1uYPIwQ(`KhTPN-nR@lwpQxlT&P=gF`GX^r_>%o^Q$l>uqTvQbL
+zGxem?a_dA;u4oo|d6=g%Ev#GLP)vZ}799QtOE0y&rXXRgp;LM+c9|=!+IE(1OsnMC
+zusq$jJQ047d}pNO@3nDSTG}(cdRp4=GHTUKPJV7d?H$4%<bfQtw9&b_xgIVqDph}-
+z&;gDW@qf6t#2qOljWjw0ekn3id<b23gLR({O$XgBIXECG*6IrwU~P4@w9&8DnE*SO
+zWE$kg(7JgMc{37Bhj`eXxuOx-p2S5(A%YczlH6HJvTpAXUR`aMk(LAa&0UZyu={1z
+zw9LMb943dzM!_Suv~pgzVxm5p4isR$n069{e@{w5I%l!vUTUA`Gx+(a(w^NH)4&Mf
+zesBf^W)Ml1yPomG3X@jCp@)KDGqyk3Zn!G<gJ>$twLsGKKXuiNR1_&Y*W?`hLNuT~
+zv(@LQDMw&QuB1h7I2a-|zE^)ssOiZ5?Pzkr^SeW^U`7Z%9&2Yx!VHQiushf?nQ=}X
+zW)bwu))oN6HnUR{SC@#C%=7UnP@#f9O6e^YZ0cmN-D9e14Hc8gKLm*DFS5DCTvxN{
+zWrG-dy%;~gBjE)1QOJgn9PSixNF`u|$v`C@{S>rdxn?~&3Y!KbWaX>9T1wu7l$mvG
+zyPh~caRX+j45QTjZ*-iVi<bCG`IH`^*H~C+(9?kJUH@I3{&MwHuf5}aM*Olkj7$aM
+zAX${S+VF&qxj0*m-=o^;E}ClgxQgC?J!r4kbaEmoAozNV7dHI;+)Py=nU*#ODAT6N
+z$Zx2Pp`Za{Hu89W&mNl6%pq>QJoEwpjqSfU7;MT!m~o8U_8z^FZJVrIxpv!&t+%RA
+zNcnqnS*7Y1M=04Vp=*Km5`VD0LkdgYPx}^))8)?}^2J5CG~N9B&*-GYo2df34wFQC
+z+;KWyXczd~RsGmIHAGMV8BL*w+(T||BygAO<mAilg=ylauli8U_tkW{2uey>L2#p-
+zwm3ZZRsHWRPoP0AE@nfmK3P@WeR}NUB}^qK`gvq};!*t6Ykh(<tyS0WP)@KcuteZb
+z6REF{;WSNCxl+$J<Q?<JuNLJ*P}OF2K<Bsr5sU|O_!0EkfIJQK&nA75jt5a>=cGmw
+zH0LOd1h4QQvF9yb#Q!UI;nl57#q7vN;fmn)o<O@RJQl>>{V9UarhJCt^GcYg(*loy
+zqs;~6n<k4+ni6I56@cLIjBYZooVt1%*iWZjUpZn?_KH<B8Fbc>;5OpcF4KG`bOAU7
+zN88fe${dy8zUTShT=XhEN+rQpHF*anJ5dBrEsqsRiJZKrkpOzCPp>}IAR#K6%SD@&
+zK~<^*&ySAV{N7<R*t`^c1?G}7nU4^B4~QWpq*e}{bR;m`RMQ9Ug+I0EsD>xA<tyBe
+z*I-0~gF}hF`Q{~{c_}IhZp^Xets*#U6hl&uZyIRoXsaf;ky~@90(b~?7n;zzPYIr<
+zv`qqilJq~O>4xm&u{E9Py8v|;g6{#gQ%89WYIVYoF!f%-*ZWin9(kU3@f-NhLb*q&
+zBzUS@##R)G;2_JC9;I+`D+y)skp-h0k7I&J$pR8wT|nko)r2jigrp8JWUczDNin?A
+zQ5NuC2tHP5f~$;5eFvC%Q|P^(^Wg9ut-BTl6?|eA#rM1eQ4~REPkD}5MQ|{)hC0gV
+z8iI4Ew+`7yp(ViyuK)H`9~ek65?t-TCL}@^^O&=$04Fb|7P_M+214+0gCbp~HO!8a
+z4+$vq))6fC;OgsSG5MY>N@+|84n?Efqg16RI;|#{yj$5^?7}55t`(lEgy2}JGf3me
+zk2RyoopbB$tL|a<y4M~kHicG@lrRXv#}4B|6iiQ!?%;`ZvO-W~=W+Q&V?uB!8s#3P
+zir|C7ufJ}#nbs!<gd{}?XH7nBQQ&#WHyeVZJ9mm+;0F+^7@W>b-c?VEq1veoVo}Bm
+z^dU@WxEyQd@)l)@FV`KO4QOm+miFZMp7#<;TwLW*D$G%st3g3dszzo>%z>F)TBu;<
+zDGFH-MtS2&@QUFj0oIZ@@6He$TsrPyy+jH^@G%1!&H8Cr$Gh&L%y-qR&J3NkO|q*V
+z;z4D-4}0D#Wid)c0`EkAx&ucMJh7K_WDQE_=rw`a<<<3kBT##A5aM;#(HQ8u6_&tj
+zy=I+ba2i=J(Fz$wA^5mKp3?l3QcE9R#Fk*0>=vnRi>>fy);^#fjS607vB9AzZ?58$
+z0xF8FsEkHIch@U|gD$JilmT6)>Iz`Yw*<G9IpBt@zhNaM5N8{IV=0=?)!Dz*C<Zj)
+zhW&8bh2UccIuO%?hwgeKQFX8+?bPv;B-Cyr5pt?(Csr=|isv0xlupV$N=1m06HjHY
+zbyq!n5U2)(ZWq<EqZ6RJ?wMg2Kv9(+K?OG+0+jSud>YTBYfT1ln0^pEsjnX5d|RCG
+z>XpH)4B~*Qzj*2`Ir#X1yfu|-&L}ozA$cO94kT-%&|HbK(yZW>10HHoVZn0^M%B-5
+zstN4}!a++;H6cH-pr@vI(1<=^U>cbeIGNV29Ws&|l*S3J%?}%2g32KZJ^{E<3S+ot
+z4<E9o`{>w^wdO*URs^ps`L09xwFSRJ&WWOeM_UgLii{+Mqgahqt~V3u7O$fMXfLEn
+zZBrW)QURfTC%PCn-=CRp7a;$2tZvI?S+BA5WR3+Cr5Kt9q*<oo9$gA`2@xR(=4)&>
+zcDB)juM9tH#5cpv8^Pg65sg`>fzs0e3(@Q+k77Rl!ExsL<OEUJ^yCJsL6o1vfPrW6
+zg7IKAih}&t6F`5W`}A0h*!F8|LGTeq9k=@N7#(fNRgC+_hp<gQvEZqr1;N`-oopul
+zX?uB%h_(bTR2q&E`64gDbfN{phnMgP3wSGn`yqI`st(n?A_Q~T&IAgcD%ucySQkFz
+z%x%M?je@%|>$t&7IR(><Rs<i?g-=?*TM-<~b0(&-ke5%`hY7}lRs<hz{^Uv70t;wu
+zH+}k`*dQMx!a{3bFr8>e@L?D}d43B7t<jR;?UR&ACny5JFlb5e)^p6tLYac8LR*5j
+zWVrBKFkNU(@ODdiPuGVN2-*|8MTgJC^Fe`NNDM>pm7sRHH8T~fKrl5Jir_0XOV-OG
+z^@3@{kOW^@iApE>xhU>LFqIgZ;43iEyhHMfN$WM;1cH6W2m}WNQJh@7c=2LVSl3V>
+zm?n%!aDiYp;Jq{(?^7Tc1uuDj9_3*I!EE5qqTqrq<0T=upv!p4d!fr8PcZLzK?pAB
+zGG6cwcKPE8<{byUgOU>pI*XSMdI!aX3p$Gz4tfWF*V#`en0x&0pm*?~boB^2ia#F&
+zf{RBHbQCWj!KIlg=qL^n!9~Iaox}@@;3DCIPU3f(;3DCI4gv%mEs6vwf)3&(q&5*;
+zBwWxrfI-m&7lsSE1~e#!;KFc0x1ji~EQ*BTf^LBfI8*S0&q-CGpffQ1whAr`7jy=e
+z-;Ce~4<7E!2NcXT4r_nHEsCUtf{sA9FI^8#3>PCVm~}Y(b}Y)lg9m>nT|R=D#tYQH
+zV?aHb971uytl}kCy$c>(L5zxE7Ewa)f<;mIop4+*TPS6BCBd=5`N9h?y(EoJ!Ia~r
+smtK0|g`zdlD0*;#phFOX3p$Pe4{0FzoP*Ky_y7O^07*qoM6N<$f_EHam;e9(
+
+literal 0
+HcmV?d00001
+
+diff --git a/guides/index.html b/guides/index.html
+index ee2d4ef..366181a 100644
+--- a/guides/index.html
++++ b/guides/index.html
+@@ -36,13 +36,30 @@
+       <h1>Guides to sharing expenses</h1>
+       <p class="lead">Practical answers with worked examples in rupees. You don’t need our app to use them.</p>
+     </section>
++    <h2>Trips</h2>
+     <div class="values">
+       <a class="card guide" href="/guides/split-trip-expenses.html"><h3>How to split trip expenses with friends</h3><p>Decide the rules before you leave, record as you go, and settle once at the end. With a worked example for four people.</p></a>
++      <a class="card guide" href="/guides/split-expenses-abroad.html"><h3>Splitting expenses on a trip abroad</h3><p>Which exchange rate to use, why it should be fixed for each bill, and how to treat cash, cards and fees.</p></a>
++    </div>
++    <h2>Home</h2>
++    <div class="values">
+       <a class="card guide" href="/guides/split-rent-with-flatmates.html"><h3>How to split rent and bills with flatmates</h3><p>Fair ways to divide rent when rooms differ, which bills to share equally, and what to write down before anyone moves in.</p></a>
+-      <a class="card guide" href="/guides/simplify-debts.html"><h3>What “simplify debts” means, with an example</h3><p>Why you might be asked to pay someone you never shared a bill with, and why the total you owe stays exactly the same.</p></a>
+-      <a class="card guide" href="/guides/upi-settle-up-safely.html"><h3>Settling up by UPI safely</h3><p>Checks to make before you pay a friend, what a pending payment means, and the one rule that stops most UPI tricks.</p></a>
+       <a class="card guide" href="/guides/track-milk-maid-newspaper.html"><h3>How to track milk, maid and newspaper bills</h3><p>Stop marking a calendar every day. Record only what was different, and the monthly bill takes a minute to check.</p></a>
++    </div>
++    <h2>Splitting and rounding</h2>
++    <div class="values">
+       <a class="card guide" href="/guides/ways-to-split-a-bill.html"><h3>Equal, exact, percentage or shares: how to split a bill</h3><p>Four ways to divide a bill, when each one is fair, and what to do with the last paisa.</p></a>
++      <a class="card guide" href="/guides/simplify-debts.html"><h3>What “simplify debts” means, with an example</h3><p>Why you might be asked to pay someone you never shared a bill with, and why the total you owe stays exactly the same.</p></a>
++      <a class="card guide" href="/guides/rounding-paise-when-splitting.html"><h3>Where does the extra paisa go? Rounding shared bills</h3><p>₹100 between three people doesn’t divide evenly. Here is a fair rule for the leftover paise, worked through step by step.</p></a>
++    </div>
++    <h2>UPI</h2>
++    <div class="values">
++      <a class="card guide" href="/guides/upi-settle-up-safely.html"><h3>Settling up by UPI safely</h3><p>Checks to make before you pay a friend, what a pending payment means, and the one rule that stops most UPI tricks.</p></a>
++      <a class="card guide" href="/guides/how-upi-payment-links-work.html"><h3>How UPI payment links work, and what an app can’t see</h3><p>What happens when you tap Pay in an app like ours, what is inside the link, and why you still have to confirm the payment.</p></a>
++    </div>
++    <h2>Behind the app</h2>
++    <div class="values">
++      <a class="card guide" href="/guides/how-we-built-expense-splitter.html"><h3>How we built Expense Splitter: the decisions behind it</h3><p>What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed.</p></a>
+     </div>
+   </main>
+   <footer>
+diff --git a/guides/rounding-paise-when-splitting.html b/guides/rounding-paise-when-splitting.html
+new file mode 100644
+index 0000000..147f2b9
+--- /dev/null
++++ b/guides/rounding-paise-when-splitting.html
+@@ -0,0 +1,84 @@
++<!doctype html>
++<html lang="en-IN">
++<head>
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1" />
++  <title>Where does the extra paisa go? Rounding shared bills · SSoft Apps</title>
++  <meta name="description" content="₹100 between three people doesn’t divide evenly. Here is a fair rule for the leftover paise, worked through step by step." />
++  <link rel="canonical" href="https://ssoftapp.in/guides/rounding-paise-when-splitting.html" />
++  <meta property="og:type" content="website" />
++  <meta property="og:site_name" content="SSoft Apps" />
++  <meta property="og:title" content="Where does the extra paisa go? Rounding shared bills" />
++  <meta property="og:description" content="₹100 between three people doesn’t divide evenly. Here is a fair rule for the leftover paise, worked through step by step." />
++  <meta property="og:url" content="https://ssoftapp.in/guides/rounding-paise-when-splitting.html" />
++  <meta property="og:image" content="https://ssoftapp.in/og-image.jpg" />
++  <meta property="og:image:width" content="1200" />
++  <meta property="og:image:height" content="630" />
++  <meta name="google-adsense-account" content="ca-pub-1294432140413899">
++  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1294432140413899"
++     crossorigin="anonymous"></script>
++  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
++  <link rel="stylesheet" href="/style.css" />
++</head>
++<body>
++  <header class="top">
++    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> SSoft Apps</a>
++    <nav aria-label="Main">
++      <a href="/">Home</a>
++      <a href="/guides/" aria-current="page">Guides</a>
++      <a href="/about.html">About</a>
++      <a href="/privacy.html">Privacy</a>
++      <a href="/contact.html">Contact</a>
++    </nav>
++  </header>
++  <main class="prose">
++    <article>
++      <h1>Where does the extra paisa go? Rounding shared bills</h1>
++      <p class="lead">₹100 between three people doesn’t divide evenly. Here is a fair rule for the leftover paise, worked through step by step.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
++<p>Split ₹100 between three people and each share is ₹33.333…, without end. Nobody can pay a third of a paisa, so shares must be rounded. If you round carelessly, the parts stop adding up to the bill.</p>
++<h2>Why ordinary rounding fails</h2>
++<p>Round each share to the nearest paisa and you get 3 × ₹33.33 = ₹99.99. One paisa has vanished. With other numbers you get one too many: ₹200 between three is ₹66.67 each, and 3 × ₹66.67 = ₹200.01.</p>
++<p>A paisa doesn’t matter to anybody. The mismatch does. If the shares don’t equal the bill, the balances of the group don’t add up to zero, and a group that has paid everything still shows a small debt that nobody can clear.</p>
++<h2>The rule we use</h2>
++<p>It is known as the largest remainder method, and has long been used to share out seats in parliaments. It has three steps:</p>
++<ol>
++<li>Work out each exact share in paise and drop the fraction.</li>
++<li>Add up the results and see how many paise are left.</li>
++<li>Give the remaining paise, one each, to the people who lost the largest fraction.</li>
++</ol>
++<h2>An example with unequal shares</h2>
++<p>A ₹100 bill is split by shares: Asha 1, Ravi 2 and Meera 4. That is seven parts of 10,000 paise.</p>
++<table><thead><tr><th>Person</th><th>Exact paise</th><th>Fraction dropped</th><th>After step 1</th><th>Final</th></tr></thead><tbody>
++<tr><td>Asha</td><td>1428.57</td><td>0.57</td><td>1428</td><td>₹14.29</td></tr>
++<tr><td>Ravi</td><td>2857.14</td><td>0.14</td><td>2857</td><td>₹28.57</td></tr>
++<tr><td>Meera</td><td>5714.29</td><td>0.29</td><td>5714</td><td>₹57.14</td></tr>
++<tr><td><strong>Total</strong></td><td>10000</td><td></td><td>9999</td><td><strong>₹100.00</strong></td></tr></tbody></table>
++<p>One paisa is left after step 1. Asha lost the largest fraction, so she gets it. The parts now add up to exactly ₹100, and nobody is more than one paisa from their exact share.</p>
++<h2>What if everyone lost the same?</h2>
++<p>In an equal split all fractions are the same, so there has to be a tie-break. It can be anything, as long as it is always the same. Our app uses a fixed internal order of the members. The result doesn’t change if you select people in a different order, and every phone in the group shows the same shares.</p>
++<h2>Is it always the same person who pays more?</h2>
++<p>In a group that only splits equally, it can be. Over 100 such expenses that is at most ₹1. An app could pick someone at random or take turns instead, but then the same bill could give different answers on different days, which is harder to explain than one rupee.</p>
++<h2>Doing it by hand</h2>
++<p>You don’t need the fractions for an equal split. Convert the bill to paise, divide by the number of people and note the remainder. That many people pay one paisa more.</p>
++<p>For ₹1,000 between seven: 100000 ÷ 7 = 14285, remainder 5. So five people pay ₹142.86 and two pay ₹142.85. Check: 5 × 142.86 + 2 × 142.85 = 714.30 + 285.70 = ₹1,000.00.</p>
++<p>When settling in cash, round to whole rupees at the very end, not on each bill. Rounding every bill adds up, while rounding the final amount once costs at most 50 paise.</p>
++    </article>
++    <aside class="card">
++      <h2>Let the app do the sums</h2>
++      <p>Expense Splitter is our free app for groups: add who paid, and it works out who owes whom.</p>
++      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
++    </aside>
++    <h2>Read next</h2>
++    <ul><li><a href="/guides/how-upi-payment-links-work.html">How UPI payment links work, and what an app can’t see</a></li><li><a href="/guides/split-expenses-abroad.html">Splitting expenses on a trip abroad</a></li><li><a href="/guides/split-trip-expenses.html">How to split trip expenses with friends</a></li></ul>
++  </main>
++  <footer>
++    <span>© 2026 SSoft Apps, India</span>
++    <a href="/guides/">Guides</a>
++    <a href="/about.html">About</a>
++    <a href="/privacy.html">Privacy</a>
++    <a href="/contact.html">Contact</a>
++    <a href="mailto:support@ssoftapp.in">support@ssoftapp.in</a>
++  </footer>
++</body>
++</html>
+diff --git a/guides/simplify-debts.html b/guides/simplify-debts.html
+index b0f9869..fa3e428 100644
+--- a/guides/simplify-debts.html
++++ b/guides/simplify-debts.html
+@@ -35,6 +35,7 @@
+     <article>
+       <h1>What “simplify debts” means, with an example</h1>
+       <p class="lead">Why you might be asked to pay someone you never shared a bill with, and why the total you owe stays exactly the same.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+ <p>Many expense apps, including ours, offer to simplify debts. The first time, the result can look wrong: you are asked to pay someone you never shared a bill with. It is correct, and it saves the group several payments. This is how it works.</p>
+ <h2>The basic idea</h2>
+ <p>If you owe Asha ₹500 and Asha owes Ravi ₹500, two payments would settle everything. But Asha only passes the money along. If you pay Ravi ₹500 directly, everyone ends up in the same place with one payment.</p>
+@@ -77,7 +78,7 @@
+       <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+     </aside>
+     <h2>Read next</h2>
+-    <ul><li><a href="/guides/upi-settle-up-safely.html">Settling up by UPI safely</a></li><li><a href="/guides/track-milk-maid-newspaper.html">How to track milk, maid and newspaper bills</a></li></ul>
++    <ul><li><a href="/guides/upi-settle-up-safely.html">Settling up by UPI safely</a></li><li><a href="/guides/track-milk-maid-newspaper.html">How to track milk, maid and newspaper bills</a></li><li><a href="/guides/ways-to-split-a-bill.html">Equal, exact, percentage or shares: how to split a bill</a></li></ul>
+   </main>
+   <footer>
+     <span>© 2026 SSoft Apps, India</span>
+diff --git a/guides/split-expenses-abroad.html b/guides/split-expenses-abroad.html
+new file mode 100644
+index 0000000..3f3c92e
+--- /dev/null
++++ b/guides/split-expenses-abroad.html
+@@ -0,0 +1,83 @@
++<!doctype html>
++<html lang="en-IN">
++<head>
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1" />
++  <title>Splitting expenses on a trip abroad · SSoft Apps</title>
++  <meta name="description" content="Which exchange rate to use, why it should be fixed for each bill, and how to treat cash, cards and fees." />
++  <link rel="canonical" href="https://ssoftapp.in/guides/split-expenses-abroad.html" />
++  <meta property="og:type" content="website" />
++  <meta property="og:site_name" content="SSoft Apps" />
++  <meta property="og:title" content="Splitting expenses on a trip abroad" />
++  <meta property="og:description" content="Which exchange rate to use, why it should be fixed for each bill, and how to treat cash, cards and fees." />
++  <meta property="og:url" content="https://ssoftapp.in/guides/split-expenses-abroad.html" />
++  <meta property="og:image" content="https://ssoftapp.in/og-image.jpg" />
++  <meta property="og:image:width" content="1200" />
++  <meta property="og:image:height" content="630" />
++  <meta name="google-adsense-account" content="ca-pub-1294432140413899">
++  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1294432140413899"
++     crossorigin="anonymous"></script>
++  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
++  <link rel="stylesheet" href="/style.css" />
++</head>
++<body>
++  <header class="top">
++    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> SSoft Apps</a>
++    <nav aria-label="Main">
++      <a href="/">Home</a>
++      <a href="/guides/" aria-current="page">Guides</a>
++      <a href="/about.html">About</a>
++      <a href="/privacy.html">Privacy</a>
++      <a href="/contact.html">Contact</a>
++    </nav>
++  </header>
++  <main class="prose">
++    <article>
++      <h1>Splitting expenses on a trip abroad</h1>
++      <p class="lead">Which exchange rate to use, why it should be fixed for each bill, and how to treat cash, cards and fees.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
++<p>On a trip abroad every bill raises a second question. Not only who owes what, but at which rate? Rates change daily, your card uses one and the money changer another. If the group doesn’t agree on a method, the same dinner has three prices.</p>
++<h2>Choose one currency for the group</h2>
++<p>Keep the balances in the currency you will settle in. For friends from India that is rupees, even if every bill is in baht or dirhams. Convert each bill once, when you add it, and never add amounts in different currencies together.</p>
++<h2>Fix the rate for each bill</h2>
++<p>Suppose dinner costs 2,400 baht and is shared by four. With an example rate of ₹2.60 to the baht, that is ₹6,240, or ₹1,560 each. By the time you settle, the rate is ₹2.70. Convert again and the same dinner costs ₹6,480, or ₹1,620 each.</p>
++<p>The person who paid didn’t spend more. Their bank took the money at the rate of that day. So the rate should be saved with the bill and left alone. In our Android app, a suggested daily rate is filled in, you can change it, and what you confirm stays with that expense.</p>
++<h2>Which rate is the fair one?</h2>
++<p>The one that the payer really paid. The rate you see in a web search is a reference between banks. Travellers usually get a slightly worse one.</p>
++<ul>
++<li><strong>Card:</strong> use the rupee amount on the bank statement, including the bank’s conversion charge. You can add the bill at the suggested rate and correct it when the statement comes.</li>
++<li><strong>Cash from a money changer:</strong> divide the rupees you handed over by the foreign money you got. If ₹27,000 gave you 10,000 baht, your rate is ₹2.70, whatever the board said.</li>
++<li><strong>Cash from an ATM:</strong> do the same, and include the withdrawal fee in the rupee amount.</li>
++</ul>
++<h2>When the card machine offers rupees</h2>
++<p>Some shops and ATMs abroad ask whether you want to pay in rupees or in the local currency. Paying in rupees looks convenient, but the machine’s operator then sets the rate, and it is often worse. Compare before you accept. Local currency is usually the cheaper choice.</p>
++<h2>Sharing leftover cash</h2>
++<p>If one person changed money for everybody, treat that as a payment by that person and give each one their part of the cash. If they kept the cash and paid common bills from it, add the bills as they come and ignore the exchange itself. Don’t record both, or the money is counted twice.</p>
++<p>Leftover notes belong to whoever changed them. If the group agrees to share the loss, add it as a small expense.</p>
++<h2>Before you fly</h2>
++<ol>
++<li>Agree on the currency for settling and on who carries cards that work abroad.</li>
++<li>Add flights, visas and insurance while you are still at home. They are in rupees and easy to forget.</li>
++<li>Decide whether shopping stays out of the group. It usually should.</li>
++<li>Check that each person can get online. Adding expenses in our app needs internet, so note cash bills on paper when you have none and add them at the hotel.</li>
++</ol>
++<p>Settle after the card statements arrive, not at the airport. A few days’ wait gives you the real amounts, and nobody has to correct them later.</p>
++    </article>
++    <aside class="card">
++      <h2>Let the app do the sums</h2>
++      <p>Expense Splitter is our free app for groups: add who paid, and it works out who owes whom.</p>
++      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
++    </aside>
++    <h2>Read next</h2>
++    <ul><li><a href="/guides/split-trip-expenses.html">How to split trip expenses with friends</a></li><li><a href="/guides/split-rent-with-flatmates.html">How to split rent and bills with flatmates</a></li><li><a href="/guides/simplify-debts.html">What “simplify debts” means, with an example</a></li></ul>
++  </main>
++  <footer>
++    <span>© 2026 SSoft Apps, India</span>
++    <a href="/guides/">Guides</a>
++    <a href="/about.html">About</a>
++    <a href="/privacy.html">Privacy</a>
++    <a href="/contact.html">Contact</a>
++    <a href="mailto:support@ssoftapp.in">support@ssoftapp.in</a>
++  </footer>
++</body>
++</html>
+diff --git a/guides/split-rent-with-flatmates.html b/guides/split-rent-with-flatmates.html
+index a21f349..20754e2 100644
+--- a/guides/split-rent-with-flatmates.html
++++ b/guides/split-rent-with-flatmates.html
+@@ -35,6 +35,7 @@
+     <article>
+       <h1>How to split rent and bills with flatmates</h1>
+       <p class="lead">Fair ways to divide rent when rooms differ, which bills to share equally, and what to write down before anyone moves in.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+ <p>Splitting a flat equally is fair only when the flat is equal. If one room has a balcony and an attached bathroom and another barely fits a bed, an equal split quietly annoys someone every month. Here is a simple way to handle it.</p>
+ <h2>Split the rent by room, not by person</h2>
+ <p>Divide the rent into two parts: the shared space, which everybody uses equally, and the bedrooms, which they do not.</p>
+@@ -70,7 +71,7 @@
+       <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+     </aside>
+     <h2>Read next</h2>
+-    <ul><li><a href="/guides/simplify-debts.html">What “simplify debts” means, with an example</a></li><li><a href="/guides/upi-settle-up-safely.html">Settling up by UPI safely</a></li></ul>
++    <ul><li><a href="/guides/simplify-debts.html">What “simplify debts” means, with an example</a></li><li><a href="/guides/upi-settle-up-safely.html">Settling up by UPI safely</a></li><li><a href="/guides/track-milk-maid-newspaper.html">How to track milk, maid and newspaper bills</a></li></ul>
+   </main>
+   <footer>
+     <span>© 2026 SSoft Apps, India</span>
+diff --git a/guides/split-trip-expenses.html b/guides/split-trip-expenses.html
+index 6185b18..35a5b9c 100644
+--- a/guides/split-trip-expenses.html
++++ b/guides/split-trip-expenses.html
+@@ -35,6 +35,7 @@
+     <article>
+       <h1>How to split trip expenses with friends</h1>
+       <p class="lead">Decide the rules before you leave, record as you go, and settle once at the end. With a worked example for four people.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+ <p>Money rarely spoils a trip while it is happening. It spoils the week after, when one person has six screenshots, another remembers paying for petrol, and nobody agrees who had the extra room. A few decisions before you leave prevent almost all of it.</p>
+ <h2>Agree on three things first</h2>
+ <ul>
+@@ -75,7 +76,7 @@
+       <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+     </aside>
+     <h2>Read next</h2>
+-    <ul><li><a href="/guides/split-rent-with-flatmates.html">How to split rent and bills with flatmates</a></li><li><a href="/guides/simplify-debts.html">What “simplify debts” means, with an example</a></li></ul>
++    <ul><li><a href="/guides/split-rent-with-flatmates.html">How to split rent and bills with flatmates</a></li><li><a href="/guides/simplify-debts.html">What “simplify debts” means, with an example</a></li><li><a href="/guides/upi-settle-up-safely.html">Settling up by UPI safely</a></li></ul>
+   </main>
+   <footer>
+     <span>© 2026 SSoft Apps, India</span>
+diff --git a/guides/track-milk-maid-newspaper.html b/guides/track-milk-maid-newspaper.html
+index 482070d..a3926f6 100644
+--- a/guides/track-milk-maid-newspaper.html
++++ b/guides/track-milk-maid-newspaper.html
+@@ -35,6 +35,7 @@
+     <article>
+       <h1>How to track milk, maid and newspaper bills</h1>
+       <p class="lead">Stop marking a calendar every day. Record only what was different, and the monthly bill takes a minute to check.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+ <p>In many homes the milk, newspaper and maid are paid once a month, and the calculation happens at the door from memory. Was the milk skipped for three days or four? A small record settles it politely.</p>
+ <h2>Record the exceptions, not every day</h2>
+ <p>The common method is a calendar on the fridge with a tick for each day. It works for about a week. A lighter way is to write down the usual quantity once, and after that note only the days that were different: no milk on the 9th, an extra litre on the 14th, maid absent on the 20th.</p>
+@@ -71,7 +72,7 @@
+       <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+     </aside>
+     <h2>Read next</h2>
+-    <ul><li><a href="/guides/ways-to-split-a-bill.html">Equal, exact, percentage or shares: how to split a bill</a></li><li><a href="/guides/split-trip-expenses.html">How to split trip expenses with friends</a></li></ul>
++    <ul><li><a href="/guides/ways-to-split-a-bill.html">Equal, exact, percentage or shares: how to split a bill</a></li><li><a href="/guides/how-we-built-expense-splitter.html">How we built Expense Splitter: the decisions behind it</a></li><li><a href="/guides/rounding-paise-when-splitting.html">Where does the extra paisa go? Rounding shared bills</a></li></ul>
+   </main>
+   <footer>
+     <span>© 2026 SSoft Apps, India</span>
+diff --git a/guides/upi-settle-up-safely.html b/guides/upi-settle-up-safely.html
+index 93e36ec..783b515 100644
+--- a/guides/upi-settle-up-safely.html
++++ b/guides/upi-settle-up-safely.html
+@@ -35,6 +35,7 @@
+     <article>
+       <h1>Settling up by UPI safely</h1>
+       <p class="lead">Checks to make before you pay a friend, what a pending payment means, and the one rule that stops most UPI tricks.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+ <p>UPI makes it easy to pay back a friend within seconds. It is also quick to send money to the wrong person, and a completed payment can’t simply be cancelled. These habits take a few moments and prevent most problems.</p>
+ <h2>You never need your PIN to receive money</h2>
+ <p>This is the one rule to remember. Your UPI PIN approves money leaving your account. If someone says you must scan a code, accept a request or enter your PIN to <em>receive</em> a refund, a prize or an advance, it is a trick. Decline it and stop talking to them.</p>
+@@ -63,7 +64,7 @@
+       <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+     </aside>
+     <h2>Read next</h2>
+-    <ul><li><a href="/guides/track-milk-maid-newspaper.html">How to track milk, maid and newspaper bills</a></li><li><a href="/guides/ways-to-split-a-bill.html">Equal, exact, percentage or shares: how to split a bill</a></li></ul>
++    <ul><li><a href="/guides/track-milk-maid-newspaper.html">How to track milk, maid and newspaper bills</a></li><li><a href="/guides/ways-to-split-a-bill.html">Equal, exact, percentage or shares: how to split a bill</a></li><li><a href="/guides/how-we-built-expense-splitter.html">How we built Expense Splitter: the decisions behind it</a></li></ul>
+   </main>
+   <footer>
+     <span>© 2026 SSoft Apps, India</span>
+diff --git a/guides/ways-to-split-a-bill.html b/guides/ways-to-split-a-bill.html
+index 933486c..49b171b 100644
+--- a/guides/ways-to-split-a-bill.html
++++ b/guides/ways-to-split-a-bill.html
+@@ -35,6 +35,7 @@
+     <article>
+       <h1>Equal, exact, percentage or shares: how to split a bill</h1>
+       <p class="lead">Four ways to divide a bill, when each one is fair, and what to do with the last paisa.</p>
++      <p class="byline">By <a href="/about.html">SSoft Apps</a>, makers of Expense Splitter · <time datetime="2026-12-26">26 December 2026</time></p>
+ <p>“Just split it equally” works most of the time. When it doesn’t, one of three other methods almost always fits. Here is how to choose.</p>
+ <h2>Equally</h2>
+ <p>Best for things everyone used in about the same way: a cab, a shared starter, a gift for a friend. It is quick, and small differences even out over time among people who meet often.</p>
+@@ -71,7 +72,7 @@
+       <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=in.ssoftapp.split">Get it on Google Play</a><a class="btn secondary" href="https://expense-splitter.ssoftapp.in/">Use it in your browser</a></div>
+     </aside>
+     <h2>Read next</h2>
+-    <ul><li><a href="/guides/split-trip-expenses.html">How to split trip expenses with friends</a></li><li><a href="/guides/split-rent-with-flatmates.html">How to split rent and bills with flatmates</a></li></ul>
++    <ul><li><a href="/guides/how-we-built-expense-splitter.html">How we built Expense Splitter: the decisions behind it</a></li><li><a href="/guides/rounding-paise-when-splitting.html">Where does the extra paisa go? Rounding shared bills</a></li><li><a href="/guides/how-upi-payment-links-work.html">How UPI payment links work, and what an app can’t see</a></li></ul>
+   </main>
+   <footer>
+     <span>© 2026 SSoft Apps, India</span>
+diff --git a/index.html b/index.html
+index dbd267f..51ccb76 100644
+--- a/index.html
++++ b/index.html
+@@ -65,7 +65,7 @@
+     <div class="values">
+       <a class="card guide" href="/guides/split-trip-expenses.html"><h3>How to split trip expenses with friends</h3><p>Decide the rules before you leave, record as you go, and settle once at the end. With a worked example for four people.</p></a>
+       <a class="card guide" href="/guides/split-rent-with-flatmates.html"><h3>How to split rent and bills with flatmates</h3><p>Fair ways to divide rent when rooms differ, which bills to share equally, and what to write down before anyone moves in.</p></a>
+-      <a class="card guide" href="/guides/simplify-debts.html"><h3>What “simplify debts” means, with an example</h3><p>Why you might be asked to pay someone you never shared a bill with, and why the total you owe stays exactly the same.</p></a>
++      <a class="card guide" href="/guides/how-we-built-expense-splitter.html"><h3>How we built Expense Splitter: the decisions behind it</h3><p>What we chose, what we got wrong first, and why: money without decimals, no sign-up, and an offline mode we removed.</p></a>
+     </div>
+     <p><a href="/guides/">All guides</a></p>
+ 
+diff --git a/sitemap.xml b/sitemap.xml
+index 43cbdcb..dc8c396 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -11,4 +11,8 @@
+   <url><loc>https://ssoftapp.in/guides/upi-settle-up-safely.html</loc></url>
+   <url><loc>https://ssoftapp.in/guides/track-milk-maid-newspaper.html</loc></url>
+   <url><loc>https://ssoftapp.in/guides/ways-to-split-a-bill.html</loc></url>
++  <url><loc>https://ssoftapp.in/guides/how-we-built-expense-splitter.html</loc></url>
++  <url><loc>https://ssoftapp.in/guides/rounding-paise-when-splitting.html</loc></url>
++  <url><loc>https://ssoftapp.in/guides/how-upi-payment-links-work.html</loc></url>
++  <url><loc>https://ssoftapp.in/guides/split-expenses-abroad.html</loc></url>
+ </urlset>
+diff --git a/style.css b/style.css
+index 24dbbee..4f6c16b 100644
+--- a/style.css
++++ b/style.css
+@@ -103,3 +103,8 @@ footer a { color: var(--muted); }
+ .prose aside.card { margin-top: 32px; }
+ .prose aside.card h2 { margin-top: 0; }
+ article h3 { margin: 20px 0 4px; }
++.byline { color: var(--muted); font-size: 0.9rem; }
++figure { margin: 24px 0; }
++figure img { max-width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border); }
++figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
++code { background: var(--soft); color: var(--on-soft); padding: 1px 5px; border-radius: 5px; font-size: 0.92em; }
+-- 
+2.43.0
+
